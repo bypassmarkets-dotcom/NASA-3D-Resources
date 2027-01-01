@@ -1,0 +1,43 @@
+{
+  "name": "parker-sun",
+  "version": "1.0.0",
+  "description": "30-second 9:16 clip about Parker Solar Probe, built from the NASA 3D models in this repository",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@fontsource/kanit": "^6.0.3",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.553",
+    "@remotion/fonts": "4.0.553",
+    "@remotion/media": "4.0.553",
+    "@remotion/three": "4.0.553",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.553",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.553",
+    "@types/react": "19.3.0",
+    "@types/three": "^0.180.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "sharp": "^0.35.6",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "assets": "node scripts/prepare-assets.mjs && node scripts/make-audio.mjs && node scripts/make-audio-cut2.mjs",
+    "dev": "remotion studio",
+    "render": "remotion render ParkerSun out/parker-sun.mp4 && node scripts/deliver.mjs",
+    "lint": "eslint src && tsc",
+    "render:cut2": "remotion render ParkerSunCut2 out/parker-sun-cut2.mp4 && node scripts/deliver.mjs parker-sun-cut2"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

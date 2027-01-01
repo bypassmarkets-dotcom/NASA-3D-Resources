@@ -1,0 +1,70 @@
+import { useLoader } from "@react-three/fiber";
+import React, { useLayoutEffect, useMemo } from "react";
+import { staticFile } from "remotion";
+import * as THREE from "three";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+
+let draco: DRACOLoader | null = null;
+const extend = (loader: GLTFLoader) => {
+  draco ??= new DRACOLoader().setDecoderPath(staticFile("draco/"));
+  loader.setDRACOLoader(draco);
+};
+
+export type ModelName = "parker";
+
+/** Loads a model, centres it on the origin and scales its longest side to `size`. */
+export const Model: React.FC<{
+  name: ModelName;
+  size: number;
+  /** "base" puts the lowest point at y = 0 */
+  origin?: "center" | "base";
+  /** Playback position of the embedded animation, in seconds */
+  time?: number;
+  castShadow?: boolean;
+}> = ({ name, size, origin = "center", time, castShadow = false }) => {
+  const gltf = useLoader(GLTFLoader, staticFile(`models/${name}.glb`), extend);
+
+  const { root, scale, offset, mixer } = useMemo(() => {
+    const object = clone(gltf.scene);
+    object.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(object);
+    const dims = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    if (origin === "base") center.y = box.min.y;
+    object.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.castShadow = castShadow;
+      mesh.receiveShadow = castShadow;
+      mesh.frustumCulled = false;
+      for (const m of [mesh.material].flat() as THREE.MeshStandardMaterial[]) {
+        if (m.map) m.map.anisotropy = 8;
+      }
+    });
+    const animation = new THREE.AnimationMixer(object);
+    for (const clip of gltf.animations) {
+      const action = animation.clipAction(clip);
+      action.setLoop(THREE.LoopOnce, 1);
+      action.clampWhenFinished = true;
+      action.play();
+    }
+    return {
+      root: object,
+      scale: size / Math.max(dims.x, dims.y, dims.z),
+      offset: center.negate(),
+      mixer: animation,
+    };
+  }, [gltf, size, origin, castShadow]);
+
+  useLayoutEffect(() => {
+    if (time !== undefined) mixer.setTime(time);
+  }, [mixer, time]);
+
+  return (
+    <group scale={scale}>
+      <primitive object={root} position={offset} />
+    </group>
+  );
+};
