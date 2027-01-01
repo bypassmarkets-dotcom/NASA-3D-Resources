@@ -17,7 +17,8 @@ export type ModelName =
   | "lunar-module"
   | "space-shuttle"
   | "hubble"
-  | "perseverance";
+  | "perseverance"
+  | "voyager";
 
 /** Loads a model, centres it on the origin and scales its longest side to `size`. */
 export const Model: React.FC<{

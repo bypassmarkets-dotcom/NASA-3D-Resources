@@ -32,6 +32,9 @@ const LOGOS = {
       [884, 388, 138, 122],
     ],
   },
+  "Voyager Probe (B)": {
+    "Voyager_tex_01.ps": [[835, 445, 34, 28]],
+  },
 };
 
 const MODELS = {
@@ -40,6 +43,7 @@ const MODELS = {
   "Space Shuttle (D)": "space-shuttle",
   "Hubble Space Telescope (A)": "hubble",
   "Mars 2020 Perseverance Rover": "perseverance",
+  "Voyager Probe (B)": "voyager",
 };
 
 // Fill a rectangle by interpolating between the pixels just outside its left and right edges.

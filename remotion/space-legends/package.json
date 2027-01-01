@@ -11,6 +11,7 @@
   "dependencies": {
     "@fontsource/kanit": "^6.0.3",
     "@react-three/fiber": "^9.8.2",
+    "@remotion/captions": "4.0.553",
     "@remotion/cli": "4.0.553",
     "@remotion/fonts": "4.0.553",
     "@remotion/media": "4.0.553",
@@ -31,9 +32,10 @@
     "typescript": "5.9.3"
   },
   "scripts": {
-    "assets": "node scripts/prepare-assets.mjs && node scripts/make-audio.mjs",
+    "assets": "node scripts/prepare-assets.mjs && node scripts/make-audio.mjs && node scripts/make-audio-voyager.mjs",
     "dev": "remotion studio",
-    "render": "remotion render SpaceLegends out/space-legends.mp4 && node scripts/deliver.mjs",
+    "render": "remotion render SpaceLegends out/space-legends.mp4 && node scripts/deliver.mjs space-legends 30",
+    "render:voyager": "remotion render Voyager out/voyager.mp4 && node scripts/deliver.mjs voyager 44.5",
     "lint": "eslint src && tsc"
   },
   "allowScripts": {
