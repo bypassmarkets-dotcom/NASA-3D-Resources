@@ -1,67 +1,81 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  interpolate,
-  Sequence,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { Model } from "../../components/Model";
-import { Caption, Reveal } from "../../components/Overlay";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { Stars } from "../../components/Space";
 import { Camera, Stage } from "../../components/Stage";
-import { clamp, theme } from "../../theme";
+import { theme } from "../../theme";
+import { bubbleStyle, mix, Probe, ramp } from "./shared";
 
-/** 39.1–44.5 s. The probe shrinks to a point while the question hangs. */
+/** 39.1–44.5 s. The groove becomes an empty message: the viewer's turn. */
 export const Farewell: React.FC = () => {
-  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = interpolate(frame, [0, 5.4 * fps], [0, 1], {
-    ...clamp,
-    easing: theme.ease.inOut,
-  });
+  const t = 39.1 + useCurrentFrame() / fps;
+  const open = ramp(t, 39.1, 39.55, theme.ease.out);
+  const far = ramp(t, 39.1, 43.2, theme.ease.inOut);
+  const ask = ramp(t, 42.3, 42.6, theme.ease.out);
+  const blink = (t - 39.5) % 1 < 0.55;
   return (
     <AbsoluteFill>
-      <Stage environment={0.4} keyLight={[-5, 4, 6]} keyIntensity={4.4}>
-        <Camera position={[0, 0, 12]} target={[0, 0, 0]} fov={32} />
-        <Stars seed="farewell" count={900} drift={p * 1.2} />
-        <group
-          position={[p * 0.5, 0.35 + p * 0.9, 0]}
-          rotation={[0.3 + p * 0.3, 0.9 + p * 0.9, 0.3]}
-          scale={Math.exp(-p * 2.5)}
-        >
-          <Model name="voyager" size={5.6} />
-        </group>
-      </Stage>
-      <Sequence layout="none" from={Math.round(1.6 * fps)}>
-        <Caption
-          label="พิมพ์ไว้ในคอมเมนต์"
-          figure="1 ประโยค"
-          figureSize={200}
-          line="ถึงจักรวาล"
-          until={1000}
-        />
-      </Sequence>
-      <Reveal
-        at={Math.round(3.3 * fps)}
-        style={{ position: "absolute", left: 84, right: 84, bottom: 330 }}
+      <AbsoluteFill style={{ opacity: ramp(t, 39.1, 39.5) }}>
+        <Stage environment={0.4} keyLight={[-5, 4, 6]} keyIntensity={4.4}>
+          <Camera position={[0, 0, 12]} target={[0, 0, 0]} fov={32} />
+          <Stars seed="farewell" count={800} drift={far * 1.2} />
+          <Probe
+            x={mix(430, 620, far)}
+            y={mix(700, 520, far)}
+            size={6.2 * Math.exp(-far * 2.1)}
+            rotation={[0.66 - far * 0.9, 0.9 + far * 1.6, 0.2]}
+          />
+        </Stage>
+      </AbsoluteFill>
+      <div
+        style={{
+          ...bubbleStyle,
+          left: 540 - mix(18, 912, open) / 2,
+          top: 1132 - mix(18, 124, open) / 2,
+          width: mix(18, 912, open),
+          height: mix(18, 124, open),
+          borderBottomRightRadius: mix(46, 10, open),
+          backgroundColor: theme.colors.hero,
+          textAlign: "left",
+          overflow: "hidden",
+          paddingLeft: open * 44,
+        }}
       >
-        <div
+        <span
           style={{
-            fontSize: 40,
-            fontWeight: 500,
-            lineHeight: 1.45,
-            textAlign: "center",
-            color: theme.colors.text,
+            display: "inline-block",
+            width: 7,
+            height: 70,
+            marginRight: 18,
+            verticalAlign: "middle",
+            backgroundColor: theme.colors.space,
+            opacity: blink || t > 43.4 ? open : 0,
           }}
-        >
-          โมเดล 3D และภาพโลก: NASA
-          <br />
-          <span style={{ color: theme.colors.dim }}>
-            NASA ไม่ได้จัดทำหรือรับรองคลิปนี้
-          </span>
-        </div>
-      </Reveal>
+        />
+        <span style={{ fontWeight: 500, opacity: 0.62 * ask }}>
+          ตอบไว้ในคอมเมนต์
+        </span>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 84,
+          right: 84,
+          bottom: 430,
+          fontSize: 40,
+          fontWeight: 500,
+          lineHeight: 1.45,
+          textAlign: "center",
+          color: theme.colors.text,
+          opacity: ramp(t, 42.6, 42.85),
+        }}
+      >
+        โมเดล 3D และภาพโลก: NASA
+        <br />
+        <span style={{ color: theme.colors.dim }}>
+          NASA ไม่ได้จัดทำหรือรับรองคลิปนี้
+        </span>
+      </div>
     </AbsoluteFill>
   );
 };

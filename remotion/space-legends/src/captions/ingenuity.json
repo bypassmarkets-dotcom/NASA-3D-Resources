@@ -1,0 +1,816 @@
+[
+  {
+    "text": "ออกแบบ",
+    "startMs": 0,
+    "endMs": 400,
+    "timestampMs": 200,
+    "confidence": null
+  },
+  {
+    "text": "ให้",
+    "startMs": 400,
+    "endMs": 540,
+    "timestampMs": 470,
+    "confidence": null
+  },
+  {
+    "text": "บิน\n",
+    "startMs": 540,
+    "endMs": 680,
+    "timestampMs": 610,
+    "confidence": null
+  },
+  {
+    "text": "แค่ ",
+    "startMs": 680,
+    "endMs": 880,
+    "timestampMs": 780,
+    "confidence": null
+  },
+  {
+    "text": "5 ",
+    "startMs": 880,
+    "endMs": 1160,
+    "timestampMs": 1020,
+    "confidence": null
+  },
+  {
+    "text": "ครั้ง",
+    "startMs": 1160,
+    "endMs": 1564,
+    "timestampMs": 1362,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "แต่",
+    "startMs": 1716,
+    "endMs": 1860,
+    "timestampMs": 1788,
+    "confidence": null
+  },
+  {
+    "text": "มัน",
+    "startMs": 1860,
+    "endMs": 2000,
+    "timestampMs": 1930,
+    "confidence": null
+  },
+  {
+    "text": "บิน",
+    "startMs": 2000,
+    "endMs": 2200,
+    "timestampMs": 2100,
+    "confidence": null
+  },
+  {
+    "text": "ไป ",
+    "startMs": 2200,
+    "endMs": 2340,
+    "timestampMs": 2270,
+    "confidence": null
+  },
+  {
+    "text": "72",
+    "startMs": 2340,
+    "endMs": 2600,
+    "timestampMs": 2470,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "นี่",
+    "startMs": 2600,
+    "endMs": 3760,
+    "timestampMs": 3180,
+    "confidence": null
+  },
+  {
+    "text": "คือ ",
+    "startMs": 3760,
+    "endMs": 4280,
+    "timestampMs": 4020,
+    "confidence": null
+  },
+  {
+    "text": "Ingenuity",
+    "startMs": 4280,
+    "endMs": 5197,
+    "timestampMs": 4738,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "เฮลิคอปเตอร์",
+    "startMs": 5639,
+    "endMs": 6200,
+    "timestampMs": 5919,
+    "confidence": null
+  },
+  {
+    "text": "หนัก",
+    "startMs": 6200,
+    "endMs": 6360,
+    "timestampMs": 6280,
+    "confidence": null
+  },
+  {
+    "text": "แค่\n",
+    "startMs": 6360,
+    "endMs": 6600,
+    "timestampMs": 6480,
+    "confidence": null
+  },
+  {
+    "text": "1.8 ",
+    "startMs": 6600,
+    "endMs": 7220,
+    "timestampMs": 6910,
+    "confidence": null
+  },
+  {
+    "text": "กิโลกรัม",
+    "startMs": 7220,
+    "endMs": 7870,
+    "timestampMs": 7545,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ที่",
+    "startMs": 7870,
+    "endMs": 8060,
+    "timestampMs": 7965,
+    "confidence": null
+  },
+  {
+    "text": "เดินทาง",
+    "startMs": 8060,
+    "endMs": 8440,
+    "timestampMs": 8250,
+    "confidence": null
+  },
+  {
+    "text": "ไป",
+    "startMs": 8440,
+    "endMs": 8580,
+    "timestampMs": 8510,
+    "confidence": null
+  },
+  {
+    "text": "ดาวอังคาร",
+    "startMs": 8580,
+    "endMs": 9140,
+    "timestampMs": 8860,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "พร้อม",
+    "startMs": 9140,
+    "endMs": 9480,
+    "timestampMs": 9310,
+    "confidence": null
+  },
+  {
+    "text": "รถ",
+    "startMs": 9480,
+    "endMs": 9660,
+    "timestampMs": 9570,
+    "confidence": null
+  },
+  {
+    "text": "สำรวจ\n",
+    "startMs": 9660,
+    "endMs": 10040,
+    "timestampMs": 9850,
+    "confidence": null
+  },
+  {
+    "text": "Perseverance",
+    "startMs": 10040,
+    "endMs": 11014,
+    "timestampMs": 10527,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "บน",
+    "startMs": 11276,
+    "endMs": 11450,
+    "timestampMs": 11363,
+    "confidence": null
+  },
+  {
+    "text": "นั้น",
+    "startMs": 11450,
+    "endMs": 11780,
+    "timestampMs": 11615,
+    "confidence": null
+  },
+  {
+    "text": "อากาศ",
+    "startMs": 11780,
+    "endMs": 12180,
+    "timestampMs": 11980,
+    "confidence": null
+  },
+  {
+    "text": "เบาบาง",
+    "startMs": 12180,
+    "endMs": 12660,
+    "timestampMs": 12420,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ไม่",
+    "startMs": 12660,
+    "endMs": 12820,
+    "timestampMs": 12740,
+    "confidence": null
+  },
+  {
+    "text": "ถึง ",
+    "startMs": 12820,
+    "endMs": 13000,
+    "timestampMs": 12910,
+    "confidence": null
+  },
+  {
+    "text": "1 ",
+    "startMs": 13000,
+    "endMs": 13140,
+    "timestampMs": 13070,
+    "confidence": null
+  },
+  {
+    "text": "เปอร์เซ็นต์\n",
+    "startMs": 13140,
+    "endMs": 13580,
+    "timestampMs": 13360,
+    "confidence": null
+  },
+  {
+    "text": "ของ",
+    "startMs": 13580,
+    "endMs": 13660,
+    "timestampMs": 13620,
+    "confidence": null
+  },
+  {
+    "text": "โลก",
+    "startMs": 13660,
+    "endMs": 13934,
+    "timestampMs": 13797,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ใบพัด",
+    "startMs": 14244,
+    "endMs": 14600,
+    "timestampMs": 14422,
+    "confidence": null
+  },
+  {
+    "text": "จึง",
+    "startMs": 14600,
+    "endMs": 14760,
+    "timestampMs": 14680,
+    "confidence": null
+  },
+  {
+    "text": "ต้อง",
+    "startMs": 14760,
+    "endMs": 14920,
+    "timestampMs": 14840,
+    "confidence": null
+  },
+  {
+    "text": "หมุน",
+    "startMs": 14920,
+    "endMs": 15100,
+    "timestampMs": 15010,
+    "confidence": null
+  },
+  {
+    "text": "เร็ว",
+    "startMs": 15100,
+    "endMs": 15360,
+    "timestampMs": 15230,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ถึง",
+    "startMs": 15360,
+    "endMs": 15540,
+    "timestampMs": 15450,
+    "confidence": null
+  },
+  {
+    "text": "ราว ",
+    "startMs": 15540,
+    "endMs": 15740,
+    "timestampMs": 15640,
+    "confidence": null
+  },
+  {
+    "text": "2,500\n",
+    "startMs": 15740,
+    "endMs": 16760,
+    "timestampMs": 16250,
+    "confidence": null
+  },
+  {
+    "text": "รอบ",
+    "startMs": 16760,
+    "endMs": 16860,
+    "timestampMs": 16810,
+    "confidence": null
+  },
+  {
+    "text": "ต่อ",
+    "startMs": 16860,
+    "endMs": 16980,
+    "timestampMs": 16920,
+    "confidence": null
+  },
+  {
+    "text": "นาที",
+    "startMs": 16980,
+    "endMs": 17360,
+    "timestampMs": 17170,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "เพื่อ",
+    "startMs": 17360,
+    "endMs": 17660,
+    "timestampMs": 17510,
+    "confidence": null
+  },
+  {
+    "text": "ยกตัว",
+    "startMs": 17660,
+    "endMs": 18040,
+    "timestampMs": 17850,
+    "confidence": null
+  },
+  {
+    "text": "ขึ้น",
+    "startMs": 18040,
+    "endMs": 18382,
+    "timestampMs": 18211,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "มัน",
+    "startMs": 18709,
+    "endMs": 18820,
+    "timestampMs": 18764,
+    "confidence": null
+  },
+  {
+    "text": "พก",
+    "startMs": 18820,
+    "endMs": 19040,
+    "timestampMs": 18930,
+    "confidence": null
+  },
+  {
+    "text": "ผ้า",
+    "startMs": 19040,
+    "endMs": 19260,
+    "timestampMs": 19150,
+    "confidence": null
+  },
+  {
+    "text": "ชิ้น",
+    "startMs": 19260,
+    "endMs": 19440,
+    "timestampMs": 19350,
+    "confidence": null
+  },
+  {
+    "text": "เล็ก ",
+    "startMs": 19440,
+    "endMs": 19580,
+    "timestampMs": 19510,
+    "confidence": null
+  },
+  {
+    "text": "ๆ",
+    "startMs": 19580,
+    "endMs": 19790,
+    "timestampMs": 19685,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "จาก",
+    "startMs": 19790,
+    "endMs": 19960,
+    "timestampMs": 19875,
+    "confidence": null
+  },
+  {
+    "text": "เครื่องบิน",
+    "startMs": 19960,
+    "endMs": 20300,
+    "timestampMs": 20130,
+    "confidence": null
+  },
+  {
+    "text": "ของ\n",
+    "startMs": 20300,
+    "endMs": 20480,
+    "timestampMs": 20390,
+    "confidence": null
+  },
+  {
+    "text": "พี่น้อง",
+    "startMs": 20480,
+    "endMs": 20820,
+    "timestampMs": 20650,
+    "confidence": null
+  },
+  {
+    "text": "ตระกูล",
+    "startMs": 20820,
+    "endMs": 21160,
+    "timestampMs": 20990,
+    "confidence": null
+  },
+  {
+    "text": "ไรต์",
+    "startMs": 21160,
+    "endMs": 21330,
+    "timestampMs": 21310,
+    "confidence": null
+  },
+  {
+    "text": "ไป",
+    "startMs": 21330,
+    "endMs": 21500,
+    "timestampMs": 21415,
+    "confidence": null
+  },
+  {
+    "text": "ด้วย",
+    "startMs": 21500,
+    "endMs": 21849,
+    "timestampMs": 21674,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "แล้ว",
+    "startMs": 22145,
+    "endMs": 22300,
+    "timestampMs": 22222,
+    "confidence": null
+  },
+  {
+    "text": "วันที่\n",
+    "startMs": 22300,
+    "endMs": 22540,
+    "timestampMs": 22420,
+    "confidence": null
+  },
+  {
+    "text": "19 ",
+    "startMs": 22540,
+    "endMs": 22820,
+    "timestampMs": 22680,
+    "confidence": null
+  },
+  {
+    "text": "เมษายน ",
+    "startMs": 22820,
+    "endMs": 23500,
+    "timestampMs": 23160,
+    "confidence": null
+  },
+  {
+    "text": "2021",
+    "startMs": 23500,
+    "endMs": 24413,
+    "timestampMs": 23956,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "มัน",
+    "startMs": 24700,
+    "endMs": 24860,
+    "timestampMs": 24780,
+    "confidence": null
+  },
+  {
+    "text": "ก็",
+    "startMs": 24860,
+    "endMs": 25040,
+    "timestampMs": 24950,
+    "confidence": null
+  },
+  {
+    "text": "บินขึ้น\n",
+    "startMs": 25040,
+    "endMs": 25540,
+    "timestampMs": 25290,
+    "confidence": null
+  },
+  {
+    "text": "เป็นครั้งแรก",
+    "startMs": 25540,
+    "endMs": 26217,
+    "timestampMs": 25878,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "จาก",
+    "startMs": 26557,
+    "endMs": 26740,
+    "timestampMs": 26648,
+    "confidence": null
+  },
+  {
+    "text": "แผน ",
+    "startMs": 26740,
+    "endMs": 26960,
+    "timestampMs": 26850,
+    "confidence": null
+  },
+  {
+    "text": "30 ",
+    "startMs": 26960,
+    "endMs": 27280,
+    "timestampMs": 27120,
+    "confidence": null
+  },
+  {
+    "text": "วัน",
+    "startMs": 27280,
+    "endMs": 27807,
+    "timestampMs": 27543,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "กลายเป็น",
+    "startMs": 27929,
+    "endMs": 28260,
+    "timestampMs": 28094,
+    "confidence": null
+  },
+  {
+    "text": "เกือบ ",
+    "startMs": 28260,
+    "endMs": 28520,
+    "timestampMs": 28390,
+    "confidence": null
+  },
+  {
+    "text": "3 ",
+    "startMs": 28520,
+    "endMs": 28960,
+    "timestampMs": 28740,
+    "confidence": null
+  },
+  {
+    "text": "ปี",
+    "startMs": 28960,
+    "endMs": 29245,
+    "timestampMs": 29102,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "บิน",
+    "startMs": 29445,
+    "endMs": 29640,
+    "timestampMs": 29542,
+    "confidence": null
+  },
+  {
+    "text": "รวม ",
+    "startMs": 29640,
+    "endMs": 29860,
+    "timestampMs": 29750,
+    "confidence": null
+  },
+  {
+    "text": "17 ",
+    "startMs": 29860,
+    "endMs": 30160,
+    "timestampMs": 30010,
+    "confidence": null
+  },
+  {
+    "text": "กิโลเมตร",
+    "startMs": 30160,
+    "endMs": 30824,
+    "timestampMs": 30492,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ก่อน",
+    "startMs": 30979,
+    "endMs": 31120,
+    "timestampMs": 31049,
+    "confidence": null
+  },
+  {
+    "text": "ใบพัด",
+    "startMs": 31120,
+    "endMs": 31460,
+    "timestampMs": 31290,
+    "confidence": null
+  },
+  {
+    "text": "เสียหาย\n",
+    "startMs": 31460,
+    "endMs": 31900,
+    "timestampMs": 31680,
+    "confidence": null
+  },
+  {
+    "text": "ตอน",
+    "startMs": 31900,
+    "endMs": 32100,
+    "timestampMs": 32000,
+    "confidence": null
+  },
+  {
+    "text": "ลง",
+    "startMs": 32100,
+    "endMs": 32280,
+    "timestampMs": 32190,
+    "confidence": null
+  },
+  {
+    "text": "จอด",
+    "startMs": 32280,
+    "endMs": 32580,
+    "timestampMs": 32430,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ใน",
+    "startMs": 32580,
+    "endMs": 32780,
+    "timestampMs": 32680,
+    "confidence": null
+  },
+  {
+    "text": "เที่ยว",
+    "startMs": 32780,
+    "endMs": 32980,
+    "timestampMs": 32880,
+    "confidence": null
+  },
+  {
+    "text": "ที่ ",
+    "startMs": 32980,
+    "endMs": 33100,
+    "timestampMs": 33040,
+    "confidence": null
+  },
+  {
+    "text": "72",
+    "startMs": 33100,
+    "endMs": 33784,
+    "timestampMs": 33442,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "บางครั้ง",
+    "startMs": 34050,
+    "endMs": 34681,
+    "timestampMs": 34365,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "สิ่ง",
+    "startMs": 34838,
+    "endMs": 35020,
+    "timestampMs": 34929,
+    "confidence": null
+  },
+  {
+    "text": "ที่",
+    "startMs": 35020,
+    "endMs": 35140,
+    "timestampMs": 35080,
+    "confidence": null
+  },
+  {
+    "text": "ถูก",
+    "startMs": 35140,
+    "endMs": 35340,
+    "timestampMs": 35240,
+    "confidence": null
+  },
+  {
+    "text": "สร้าง",
+    "startMs": 35340,
+    "endMs": 35580,
+    "timestampMs": 35460,
+    "confidence": null
+  },
+  {
+    "text": "มา\n",
+    "startMs": 35580,
+    "endMs": 35720,
+    "timestampMs": 35650,
+    "confidence": null
+  },
+  {
+    "text": "แค่",
+    "startMs": 35720,
+    "endMs": 35920,
+    "timestampMs": 35820,
+    "confidence": null
+  },
+  {
+    "text": "ทดลอง",
+    "startMs": 35920,
+    "endMs": 36459,
+    "timestampMs": 36189,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ก็",
+    "startMs": 36627,
+    "endMs": 36720,
+    "timestampMs": 36673,
+    "confidence": null
+  },
+  {
+    "text": "ไป",
+    "startMs": 36720,
+    "endMs": 36880,
+    "timestampMs": 36800,
+    "confidence": null
+  },
+  {
+    "text": "ได้",
+    "startMs": 36880,
+    "endMs": 37140,
+    "timestampMs": 37010,
+    "confidence": null
+  },
+  {
+    "text": "ไกล",
+    "startMs": 37140,
+    "endMs": 37320,
+    "timestampMs": 37230,
+    "confidence": null
+  },
+  {
+    "text": "กว่า\n",
+    "startMs": 37320,
+    "endMs": 37500,
+    "timestampMs": 37410,
+    "confidence": null
+  },
+  {
+    "text": "ที่",
+    "startMs": 37500,
+    "endMs": 37640,
+    "timestampMs": 37570,
+    "confidence": null
+  },
+  {
+    "text": "ใคร",
+    "startMs": 37640,
+    "endMs": 37840,
+    "timestampMs": 37740,
+    "confidence": null
+  },
+  {
+    "text": "วางแผน",
+    "startMs": 37840,
+    "endMs": 38320,
+    "timestampMs": 38080,
+    "confidence": null
+  },
+  {
+    "text": "ไว้",
+    "startMs": 38320,
+    "endMs": 38634,
+    "timestampMs": 38477,
+    "confidence": null,
+    "pageBreakAfter": true
+  }
+]

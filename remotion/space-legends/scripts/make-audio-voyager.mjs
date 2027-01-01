@@ -33,8 +33,8 @@ const LENGTH = 44.5;
 const { L, R, N, rnd, add, pad, impact, riser, write } = createSynth(LENGTH);
 
 const chords = [
-  [0, 3.7, [38, 50, 57, 64]],
-  [3.7, 5.6, [34, 46, 53, 62, 65]],
+  [0, 3.77, [38, 50, 57, 64]],
+  [3.77, 5.53, [34, 46, 53, 62, 65]],
   [9.3, 2.4, [41, 53, 57, 60]],
   [11.7, 4.6, [38, 50, 57, 62, 65]],
   [16.3, 4.5, [34, 46, 58, 62, 69]],
@@ -76,21 +76,55 @@ for (const [t, d, notes] of chords) {
     bell(t + i * 0.6, up[(i * 2) % 3] + 12, 0.045, i % 2 ? 0.7 : 0.3);
   }
 }
-// Radio ping as the message leaves, as light reaches the probe, and when data returns
-for (const t of [0.05, 18.2, 20.4, 31.45, 31.75, 32.05]) bell(t, 93, 0.07);
-// Counter ticks: hours in the hook, days of silence
-const ticks = (from, to, count) => {
-  for (let i = 0; i < count; i++) {
-    const t = from + (to - from) * (i / count) ** 1.6;
-    add(t, 0.03, (x) => {
-      const v =
-        (rnd() * 0.5 + Math.sin(tau * 2100 * x)) * Math.exp(-x * 220) * 0.07;
-      return [v, v];
-    });
-  }
+// The signal: a falling-pitch streak that crosses the stereo field with the light on screen
+const streak = (t, d, from, to, gain) => {
+  let n = 0;
+  add(t, d, (x) => {
+    const p = x / d;
+    n += 0.25 * (rnd() - n);
+    const v =
+      (Math.sin(tau * (1500 * x - (420 / d) * x * x)) * 0.35 + n * 0.5) *
+      Math.sin(Math.PI * p) ** 0.7 *
+      gain;
+    const pan = from + (to - from) * p;
+    return [v * (1 - pan) * 2, v * pan * 2];
+  });
 };
-ticks(0.1, 2.9, 24);
-ticks(28.3, 30.6, 35);
+streak(0.4, 1.25, 0.72, 0.35, 0.05);
+streak(1.65, 1.25, 0.35, 0.25, 0.05);
+streak(18.45, 2.1, 0.5, 0.5, 0.045);
+// Ping when the message lands, when the answer arrives, and when light reaches the probe
+for (const [t, m] of [
+  [1.65, 93],
+  [2.9, 98],
+  [20.5, 93],
+  [31.47, 93],
+  [31.77, 98],
+]) {
+  bell(t, m, 0.08);
+}
+const tick = (t, pitch, gain, pan = 0.5) =>
+  add(t, 0.04, (x) => {
+    const v =
+      (rnd() * 0.5 + Math.sin(tau * pitch * x)) * Math.exp(-x * 180) * gain;
+    return [v * (1 - pan) * 2, v * pan * 2];
+  });
+// Ruler marks as they pass the middle of the frame (same curve as the ride in Distance.tsx)
+const ride = (t) => {
+  const p = Math.min(1, Math.max(0, (t - 11.9) / 6));
+  return p * p * (3 - 2 * p);
+};
+for (let t = 11.9, n = 1; t < 17.9; t += 0.002) {
+  if (ride(t) * 26 >= n) tick(t, n++ % 5 === 0 ? 1500 : 2200, 0.05);
+}
+// One tick per day, left to right along the calendar
+for (let i = 0; i <= 35; i++) {
+  tick(28.25 + (3.15 * i) / 35, 2100, 0.07, 0.2 + (0.6 * i) / 35);
+}
+// One soft note per four grooves as the languages light up
+for (let i = 0; i < 14; i++) {
+  bell(34.64 + (2.26 * i) / 14, [65, 69, 72, 77][i % 4] + 12, 0.022, 0.5);
+}
 // Engine-less rush for the speed shot, then the static that swallows the data
 let a = 0;
 let b = 0;
@@ -112,18 +146,20 @@ add(22.4, 5.6, (x) => {
     Math.min(1, (5.6 - x) / 0.5);
   return [v + rnd() * 0.006, v + rnd() * 0.006];
 });
-// Paper, one sheet at a time
-for (let i = 0; i < 5; i++) {
+// Paper: the stack lands, three sheets are pulled away, the last one goes
+for (const t of [24.05, 24.75, 25.17, 25.59, 27.85]) {
   let lp = 0;
-  add(24.1 + i * 0.233, 0.22, (x) => {
+  add(t, 0.32, (x) => {
     lp += 0.45 * (rnd() - lp);
-    const v = lp * Math.sin((Math.PI * x) / 0.22) ** 2 * 0.2;
-    return [v * (i % 2 ? 0.6 : 1), v * (i % 2 ? 1 : 0.6)];
+    const v = lp * Math.sin((Math.PI * x) / 0.32) ** 2 * 0.22;
+    return [v * 1.15, v * 0.75];
   });
 }
+// The pen stops on the line that matters
+bell(27, 81, 0.05);
 impact(0, 0.35);
 for (const [t, g] of [
-  [3.7, 0.5],
+  [3.77, 0.5],
   [9.3, 0.5],
   [11.7, 0.5],
   [22.4, 0.45],

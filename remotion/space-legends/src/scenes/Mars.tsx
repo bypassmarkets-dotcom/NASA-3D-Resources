@@ -30,7 +30,7 @@ const noise2 = (x: number, y: number) => {
   const bottom = at(xi, yi + 1) * (1 - u) + at(xi + 1, yi + 1) * u;
   return top * (1 - v) + bottom * v;
 };
-const groundHeight = (x: number, z: number) => {
+export const groundHeight = (x: number, z: number) => {
   // Flat where the wheels stand, rougher further out
   const away = Math.min(1, Math.max(0, (Math.hypot(x, z) - 2.4) / 6));
   return (
@@ -40,7 +40,7 @@ const groundHeight = (x: number, z: number) => {
   );
 };
 
-const Terrain: React.FC = () => {
+export const Terrain: React.FC = () => {
   const ground = useMemo(() => {
     const g = new THREE.PlaneGeometry(60, 60, 300, 300).rotateX(-Math.PI / 2);
     const pos = g.attributes.position;
