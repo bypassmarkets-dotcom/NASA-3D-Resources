@@ -32,10 +32,14 @@
     "typescript": "5.9.3"
   },
   "scripts": {
-    "assets": "node scripts/prepare-assets.mjs && node scripts/make-audio.mjs && node scripts/make-audio-voyager.mjs",
+    "assets": "node scripts/prepare-assets.mjs && node scripts/make-audio.mjs && node scripts/make-audio-voyager.mjs && node scripts/make-audio-clips.mjs",
     "dev": "remotion studio",
     "render": "remotion render SpaceLegends out/space-legends.mp4 && node scripts/deliver.mjs space-legends 30",
     "render:voyager": "remotion render Voyager out/voyager.mp4 && node scripts/deliver.mjs voyager 44.5",
+    "render:cassini": "remotion render Cassini out/cassini.mp4 && node scripts/deliver.mjs cassini 41.5",
+    "render:ingenuity": "remotion render Ingenuity out/ingenuity.mp4 && node scripts/deliver.mjs ingenuity 41.5",
+    "render:cassiopeia-a": "remotion render CassiopeiaA out/cassiopeia-a.mp4 && node scripts/deliver.mjs cassiopeia-a 35",
+    "render:webb": "remotion render Webb out/webb.mp4 && node scripts/deliver.mjs webb 44.5",
     "lint": "eslint src && tsc"
   },
   "allowScripts": {

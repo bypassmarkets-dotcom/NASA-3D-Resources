@@ -1,0 +1,786 @@
+[
+  {
+    "text": "NASA ",
+    "startMs": 0,
+    "endMs": 640,
+    "timestampMs": 320,
+    "confidence": null
+  },
+  {
+    "text": "สั่ง",
+    "startMs": 640,
+    "endMs": 880,
+    "timestampMs": 760,
+    "confidence": null
+  },
+  {
+    "text": "ยาน",
+    "startMs": 880,
+    "endMs": 1100,
+    "timestampMs": 990,
+    "confidence": null
+  },
+  {
+    "text": "ลำ",
+    "startMs": 1100,
+    "endMs": 1280,
+    "timestampMs": 1190,
+    "confidence": null
+  },
+  {
+    "text": "นี้",
+    "startMs": 1280,
+    "endMs": 1597,
+    "timestampMs": 1438,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ให้",
+    "startMs": 1820,
+    "endMs": 2000,
+    "timestampMs": 1910,
+    "confidence": null
+  },
+  {
+    "text": "ดิ่ง",
+    "startMs": 2000,
+    "endMs": 2280,
+    "timestampMs": 2140,
+    "confidence": null
+  },
+  {
+    "text": "ใส่",
+    "startMs": 2280,
+    "endMs": 2500,
+    "timestampMs": 2390,
+    "confidence": null
+  },
+  {
+    "text": "ดาวเสาร์",
+    "startMs": 2500,
+    "endMs": 3114,
+    "timestampMs": 2807,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Cassini ",
+    "startMs": 3580,
+    "endMs": 4240,
+    "timestampMs": 3910,
+    "confidence": null
+  },
+  {
+    "text": "ออกจาก",
+    "startMs": 4240,
+    "endMs": 4740,
+    "timestampMs": 4490,
+    "confidence": null
+  },
+  {
+    "text": "โลก\n",
+    "startMs": 4740,
+    "endMs": 4940,
+    "timestampMs": 4840,
+    "confidence": null
+  },
+  {
+    "text": "ปี ",
+    "startMs": 4940,
+    "endMs": 5120,
+    "timestampMs": 5030,
+    "confidence": null
+  },
+  {
+    "text": "1997",
+    "startMs": 5120,
+    "endMs": 5810,
+    "timestampMs": 5465,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ใช้เวลา",
+    "startMs": 5810,
+    "endMs": 6980,
+    "timestampMs": 6395,
+    "confidence": null
+  },
+  {
+    "text": "เกือบ ",
+    "startMs": 6980,
+    "endMs": 7240,
+    "timestampMs": 7110,
+    "confidence": null
+  },
+  {
+    "text": "7 ",
+    "startMs": 7240,
+    "endMs": 7380,
+    "timestampMs": 7310,
+    "confidence": null
+  },
+  {
+    "text": "ปี\n",
+    "startMs": 7380,
+    "endMs": 7720,
+    "timestampMs": 7550,
+    "confidence": null
+  },
+  {
+    "text": "กว่า",
+    "startMs": 7720,
+    "endMs": 7920,
+    "timestampMs": 7820,
+    "confidence": null
+  },
+  {
+    "text": "จะ",
+    "startMs": 7920,
+    "endMs": 8040,
+    "timestampMs": 7980,
+    "confidence": null
+  },
+  {
+    "text": "ถึง",
+    "startMs": 8040,
+    "endMs": 8180,
+    "timestampMs": 8110,
+    "confidence": null
+  },
+  {
+    "text": "ดาวเสาร์",
+    "startMs": 8180,
+    "endMs": 8792,
+    "timestampMs": 8486,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "แล้ว",
+    "startMs": 9006,
+    "endMs": 9140,
+    "timestampMs": 9073,
+    "confidence": null
+  },
+  {
+    "text": "สำรวจ",
+    "startMs": 9140,
+    "endMs": 9500,
+    "timestampMs": 9320,
+    "confidence": null
+  },
+  {
+    "text": "อยู่",
+    "startMs": 9500,
+    "endMs": 9600,
+    "timestampMs": 9550,
+    "confidence": null
+  },
+  {
+    "text": "ที่นั่น\n",
+    "startMs": 9600,
+    "endMs": 9940,
+    "timestampMs": 9770,
+    "confidence": null
+  },
+  {
+    "text": "นาน",
+    "startMs": 9940,
+    "endMs": 10240,
+    "timestampMs": 10090,
+    "confidence": null
+  },
+  {
+    "text": "ถึง ",
+    "startMs": 10240,
+    "endMs": 10400,
+    "timestampMs": 10320,
+    "confidence": null
+  },
+  {
+    "text": "13 ",
+    "startMs": 10400,
+    "endMs": 11040,
+    "timestampMs": 10720,
+    "confidence": null
+  },
+  {
+    "text": "ปี",
+    "startMs": 11040,
+    "endMs": 11300,
+    "timestampMs": 11170,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ที่",
+    "startMs": 11640,
+    "endMs": 11760,
+    "timestampMs": 11700,
+    "confidence": null
+  },
+  {
+    "text": "ดวงจันทร์\n",
+    "startMs": 11760,
+    "endMs": 12200,
+    "timestampMs": 11980,
+    "confidence": null
+  },
+  {
+    "text": "เอนเซลาดัส",
+    "startMs": 12200,
+    "endMs": 12921,
+    "timestampMs": 12560,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "มัน",
+    "startMs": 13116,
+    "endMs": 13240,
+    "timestampMs": 13178,
+    "confidence": null
+  },
+  {
+    "text": "พบ",
+    "startMs": 13240,
+    "endMs": 13440,
+    "timestampMs": 13340,
+    "confidence": null
+  },
+  {
+    "text": "ไอ",
+    "startMs": 13440,
+    "endMs": 13620,
+    "timestampMs": 13530,
+    "confidence": null
+  },
+  {
+    "text": "น้ำ",
+    "startMs": 13620,
+    "endMs": 13940,
+    "timestampMs": 13780,
+    "confidence": null
+  },
+  {
+    "text": "และ",
+    "startMs": 13940,
+    "endMs": 14080,
+    "timestampMs": 14010,
+    "confidence": null
+  },
+  {
+    "text": "น้ำแข็ง\n",
+    "startMs": 14080,
+    "endMs": 14460,
+    "timestampMs": 14270,
+    "confidence": null
+  },
+  {
+    "text": "พุ่ง",
+    "startMs": 14460,
+    "endMs": 14780,
+    "timestampMs": 14620,
+    "confidence": null
+  },
+  {
+    "text": "ออก",
+    "startMs": 14780,
+    "endMs": 14960,
+    "timestampMs": 14870,
+    "confidence": null
+  },
+  {
+    "text": "สู่",
+    "startMs": 14960,
+    "endMs": 15120,
+    "timestampMs": 15040,
+    "confidence": null
+  },
+  {
+    "text": "อวกาศ",
+    "startMs": 15120,
+    "endMs": 15626,
+    "timestampMs": 15373,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ใต้",
+    "startMs": 15939,
+    "endMs": 16080,
+    "timestampMs": 16009,
+    "confidence": null
+  },
+  {
+    "text": "ผิว",
+    "startMs": 16080,
+    "endMs": 16280,
+    "timestampMs": 16180,
+    "confidence": null
+  },
+  {
+    "text": "น้ำแข็ง",
+    "startMs": 16280,
+    "endMs": 16640,
+    "timestampMs": 16460,
+    "confidence": null
+  },
+  {
+    "text": "นั้น\n",
+    "startMs": 16640,
+    "endMs": 16880,
+    "timestampMs": 16760,
+    "confidence": null
+  },
+  {
+    "text": "มี",
+    "startMs": 16880,
+    "endMs": 17060,
+    "timestampMs": 16970,
+    "confidence": null
+  },
+  {
+    "text": "มหาสมุทร",
+    "startMs": 17060,
+    "endMs": 17600,
+    "timestampMs": 17330,
+    "confidence": null
+  },
+  {
+    "text": "น้ำเค็ม",
+    "startMs": 17600,
+    "endMs": 18240,
+    "timestampMs": 17920,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ที่",
+    "startMs": 18240,
+    "endMs": 18440,
+    "timestampMs": 18340,
+    "confidence": null
+  },
+  {
+    "text": "อาจ",
+    "startMs": 18440,
+    "endMs": 18640,
+    "timestampMs": 18540,
+    "confidence": null
+  },
+  {
+    "text": "เอื้อ",
+    "startMs": 18640,
+    "endMs": 18900,
+    "timestampMs": 18770,
+    "confidence": null
+  },
+  {
+    "text": "ต่อ",
+    "startMs": 18900,
+    "endMs": 19060,
+    "timestampMs": 18980,
+    "confidence": null
+  },
+  {
+    "text": "สิ่งมีชีวิต",
+    "startMs": 19060,
+    "endMs": 19704,
+    "timestampMs": 19382,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "แต่",
+    "startMs": 20069,
+    "endMs": 20180,
+    "timestampMs": 20124,
+    "confidence": null
+  },
+  {
+    "text": "เชื้อเพลิง",
+    "startMs": 20180,
+    "endMs": 20640,
+    "timestampMs": 20410,
+    "confidence": null
+  },
+  {
+    "text": "ใกล้",
+    "startMs": 20640,
+    "endMs": 20880,
+    "timestampMs": 20760,
+    "confidence": null
+  },
+  {
+    "text": "หมด",
+    "startMs": 20880,
+    "endMs": 21067,
+    "timestampMs": 20973,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ถ้า",
+    "startMs": 21375,
+    "endMs": 21500,
+    "timestampMs": 21437,
+    "confidence": null
+  },
+  {
+    "text": "ปล่อย",
+    "startMs": 21500,
+    "endMs": 21740,
+    "timestampMs": 21620,
+    "confidence": null
+  },
+  {
+    "text": "ยาน",
+    "startMs": 21740,
+    "endMs": 21880,
+    "timestampMs": 21810,
+    "confidence": null
+  },
+  {
+    "text": "ลอย",
+    "startMs": 21880,
+    "endMs": 22100,
+    "timestampMs": 21990,
+    "confidence": null
+  },
+  {
+    "text": "ต่อไป",
+    "startMs": 22100,
+    "endMs": 22680,
+    "timestampMs": 22390,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "วันหนึ่ง",
+    "startMs": 22680,
+    "endMs": 23220,
+    "timestampMs": 22950,
+    "confidence": null
+  },
+  {
+    "text": "มัน",
+    "startMs": 23220,
+    "endMs": 23380,
+    "timestampMs": 23300,
+    "confidence": null
+  },
+  {
+    "text": "อาจ",
+    "startMs": 23380,
+    "endMs": 23560,
+    "timestampMs": 23470,
+    "confidence": null
+  },
+  {
+    "text": "ชน",
+    "startMs": 23560,
+    "endMs": 23840,
+    "timestampMs": 23700,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "และ",
+    "startMs": 23840,
+    "endMs": 24040,
+    "timestampMs": 23940,
+    "confidence": null
+  },
+  {
+    "text": "ปนเปื้อน\n",
+    "startMs": 24040,
+    "endMs": 24460,
+    "timestampMs": 24250,
+    "confidence": null
+  },
+  {
+    "text": "ดวงจันทร์",
+    "startMs": 24460,
+    "endMs": 24800,
+    "timestampMs": 24630,
+    "confidence": null
+  },
+  {
+    "text": "ดวง",
+    "startMs": 24800,
+    "endMs": 25040,
+    "timestampMs": 24920,
+    "confidence": null
+  },
+  {
+    "text": "นั้น",
+    "startMs": 25040,
+    "endMs": 25302,
+    "timestampMs": 25171,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ทีมงาน",
+    "startMs": 25607,
+    "endMs": 25980,
+    "timestampMs": 25793,
+    "confidence": null
+  },
+  {
+    "text": "จึง",
+    "startMs": 25980,
+    "endMs": 26180,
+    "timestampMs": 26080,
+    "confidence": null
+  },
+  {
+    "text": "เลือก\n",
+    "startMs": 26180,
+    "endMs": 26380,
+    "timestampMs": 26280,
+    "confidence": null
+  },
+  {
+    "text": "ตอนจบ",
+    "startMs": 26380,
+    "endMs": 26760,
+    "timestampMs": 26570,
+    "confidence": null
+  },
+  {
+    "text": "ให้",
+    "startMs": 26760,
+    "endMs": 26920,
+    "timestampMs": 26840,
+    "confidence": null
+  },
+  {
+    "text": "มัน",
+    "startMs": 26920,
+    "endMs": 27160,
+    "timestampMs": 27040,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ลอดผ่าน",
+    "startMs": 27160,
+    "endMs": 27780,
+    "timestampMs": 27470,
+    "confidence": null
+  },
+  {
+    "text": "ช่อง",
+    "startMs": 27780,
+    "endMs": 28020,
+    "timestampMs": 27900,
+    "confidence": null
+  },
+  {
+    "text": "ระหว่าง\n",
+    "startMs": 28020,
+    "endMs": 28360,
+    "timestampMs": 28190,
+    "confidence": null
+  },
+  {
+    "text": "ดาวเสาร์",
+    "startMs": 28360,
+    "endMs": 28800,
+    "timestampMs": 28580,
+    "confidence": null
+  },
+  {
+    "text": "กับ",
+    "startMs": 28800,
+    "endMs": 29020,
+    "timestampMs": 28910,
+    "confidence": null
+  },
+  {
+    "text": "วงแหวน",
+    "startMs": 29020,
+    "endMs": 29500,
+    "timestampMs": 29260,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "22 ",
+    "startMs": 29500,
+    "endMs": 29780,
+    "timestampMs": 29640,
+    "confidence": null
+  },
+  {
+    "text": "รอบ",
+    "startMs": 29780,
+    "endMs": 30433,
+    "timestampMs": 30106,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "แล้ว",
+    "startMs": 30629,
+    "endMs": 30780,
+    "timestampMs": 30704,
+    "confidence": null
+  },
+  {
+    "text": "พุ่ง",
+    "startMs": 30780,
+    "endMs": 31040,
+    "timestampMs": 30910,
+    "confidence": null
+  },
+  {
+    "text": "เข้า\n",
+    "startMs": 31040,
+    "endMs": 31220,
+    "timestampMs": 31130,
+    "confidence": null
+  },
+  {
+    "text": "ชั้น",
+    "startMs": 31220,
+    "endMs": 31380,
+    "timestampMs": 31300,
+    "confidence": null
+  },
+  {
+    "text": "บรรยากาศ",
+    "startMs": 31380,
+    "endMs": 31900,
+    "timestampMs": 31640,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ใน",
+    "startMs": 31900,
+    "endMs": 32080,
+    "timestampMs": 31990,
+    "confidence": null
+  },
+  {
+    "text": "วันที่\n",
+    "startMs": 32080,
+    "endMs": 32320,
+    "timestampMs": 32200,
+    "confidence": null
+  },
+  {
+    "text": "15 ",
+    "startMs": 32320,
+    "endMs": 32620,
+    "timestampMs": 32470,
+    "confidence": null
+  },
+  {
+    "text": "กันยายน ",
+    "startMs": 32620,
+    "endMs": 33260,
+    "timestampMs": 32940,
+    "confidence": null
+  },
+  {
+    "text": "2017",
+    "startMs": 33260,
+    "endMs": 34057,
+    "timestampMs": 33658,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "มัน",
+    "startMs": 34326,
+    "endMs": 34480,
+    "timestampMs": 34403,
+    "confidence": null
+  },
+  {
+    "text": "หัน",
+    "startMs": 34480,
+    "endMs": 34680,
+    "timestampMs": 34580,
+    "confidence": null
+  },
+  {
+    "text": "เสาอากาศ",
+    "startMs": 34680,
+    "endMs": 35240,
+    "timestampMs": 34960,
+    "confidence": null
+  },
+  {
+    "text": "มาหา",
+    "startMs": 35240,
+    "endMs": 35560,
+    "timestampMs": 35400,
+    "confidence": null
+  },
+  {
+    "text": "โลก",
+    "startMs": 35560,
+    "endMs": 35837,
+    "timestampMs": 35698,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "และ",
+    "startMs": 36062,
+    "endMs": 36200,
+    "timestampMs": 36131,
+    "confidence": null
+  },
+  {
+    "text": "ส่ง",
+    "startMs": 36200,
+    "endMs": 36380,
+    "timestampMs": 36290,
+    "confidence": null
+  },
+  {
+    "text": "ข้อมูล",
+    "startMs": 36380,
+    "endMs": 36780,
+    "timestampMs": 36580,
+    "confidence": null
+  },
+  {
+    "text": "กลับบ้าน",
+    "startMs": 36780,
+    "endMs": 37376,
+    "timestampMs": 37078,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "จนถึง",
+    "startMs": 37518,
+    "endMs": 37820,
+    "timestampMs": 37669,
+    "confidence": null
+  },
+  {
+    "text": "ช่วง",
+    "startMs": 37820,
+    "endMs": 38040,
+    "timestampMs": 37930,
+    "confidence": null
+  },
+  {
+    "text": "สุดท้าย",
+    "startMs": 38040,
+    "endMs": 38578,
+    "timestampMs": 38309,
+    "confidence": null,
+    "pageBreakAfter": true
+  }
+]

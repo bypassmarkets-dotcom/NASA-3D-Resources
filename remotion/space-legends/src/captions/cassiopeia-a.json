@@ -1,0 +1,707 @@
+[
+  {
+    "text": "เหล็ก",
+    "startMs": 132,
+    "endMs": 360,
+    "timestampMs": 246,
+    "confidence": null
+  },
+  {
+    "text": "ใน",
+    "startMs": 360,
+    "endMs": 500,
+    "timestampMs": 430,
+    "confidence": null
+  },
+  {
+    "text": "เลือด",
+    "startMs": 500,
+    "endMs": 760,
+    "timestampMs": 630,
+    "confidence": null
+  },
+  {
+    "text": "ของ",
+    "startMs": 760,
+    "endMs": 940,
+    "timestampMs": 850,
+    "confidence": null
+  },
+  {
+    "text": "คุณ",
+    "startMs": 940,
+    "endMs": 1260,
+    "timestampMs": 1100,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "มาจาก",
+    "startMs": 1260,
+    "endMs": 1940,
+    "timestampMs": 1600,
+    "confidence": null
+  },
+  {
+    "text": "ดาว",
+    "startMs": 1940,
+    "endMs": 2180,
+    "timestampMs": 2060,
+    "confidence": null
+  },
+  {
+    "text": "ที่",
+    "startMs": 2180,
+    "endMs": 2360,
+    "timestampMs": 2270,
+    "confidence": null
+  },
+  {
+    "text": "ระเบิด",
+    "startMs": 2360,
+    "endMs": 2791,
+    "timestampMs": 2575,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "นี่",
+    "startMs": 3330,
+    "endMs": 3460,
+    "timestampMs": 3395,
+    "confidence": null
+  },
+  {
+    "text": "คือ",
+    "startMs": 3460,
+    "endMs": 3640,
+    "timestampMs": 3550,
+    "confidence": null
+  },
+  {
+    "text": "ซาก",
+    "startMs": 3640,
+    "endMs": 3860,
+    "timestampMs": 3750,
+    "confidence": null
+  },
+  {
+    "text": "ของ\n",
+    "startMs": 3860,
+    "endMs": 4040,
+    "timestampMs": 3950,
+    "confidence": null
+  },
+  {
+    "text": "ดาว",
+    "startMs": 4040,
+    "endMs": 4260,
+    "timestampMs": 4150,
+    "confidence": null
+  },
+  {
+    "text": "ดวง",
+    "startMs": 4260,
+    "endMs": 4480,
+    "timestampMs": 4370,
+    "confidence": null
+  },
+  {
+    "text": "หนึ่ง",
+    "startMs": 4480,
+    "endMs": 4739,
+    "timestampMs": 4609,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ชื่อ ",
+    "startMs": 4923,
+    "endMs": 5160,
+    "timestampMs": 5041,
+    "confidence": null
+  },
+  {
+    "text": "Cassiopeia ",
+    "startMs": 5160,
+    "endMs": 5649,
+    "timestampMs": 5649,
+    "confidence": null
+  },
+  {
+    "text": "A",
+    "startMs": 5649,
+    "endMs": 6139,
+    "timestampMs": 5894,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "อยู่",
+    "startMs": 6408,
+    "endMs": 6540,
+    "timestampMs": 6474,
+    "confidence": null
+  },
+  {
+    "text": "ห่าง",
+    "startMs": 6540,
+    "endMs": 6700,
+    "timestampMs": 6620,
+    "confidence": null
+  },
+  {
+    "text": "ออก",
+    "startMs": 6700,
+    "endMs": 6860,
+    "timestampMs": 6780,
+    "confidence": null
+  },
+  {
+    "text": "ไป\n",
+    "startMs": 6860,
+    "endMs": 6980,
+    "timestampMs": 6920,
+    "confidence": null
+  },
+  {
+    "text": "ราว ",
+    "startMs": 6980,
+    "endMs": 7280,
+    "timestampMs": 7130,
+    "confidence": null
+  },
+  {
+    "text": "11,000 ",
+    "startMs": 7280,
+    "endMs": 7860,
+    "timestampMs": 7570,
+    "confidence": null
+  },
+  {
+    "text": "ปีแสง",
+    "startMs": 7860,
+    "endMs": 8859,
+    "timestampMs": 8359,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "โมเดล",
+    "startMs": 9093,
+    "endMs": 9420,
+    "timestampMs": 9256,
+    "confidence": null
+  },
+  {
+    "text": "นี้\n",
+    "startMs": 9420,
+    "endMs": 9640,
+    "timestampMs": 9530,
+    "confidence": null
+  },
+  {
+    "text": "สร้าง",
+    "startMs": 9640,
+    "endMs": 10000,
+    "timestampMs": 9820,
+    "confidence": null
+  },
+  {
+    "text": "จาก",
+    "startMs": 10000,
+    "endMs": 10180,
+    "timestampMs": 10090,
+    "confidence": null
+  },
+  {
+    "text": "ข้อมูลจริง",
+    "startMs": 10180,
+    "endMs": 10895,
+    "timestampMs": 10537,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "เฉพาะ",
+    "startMs": 11258,
+    "endMs": 11580,
+    "timestampMs": 11419,
+    "confidence": null
+  },
+  {
+    "text": "เหล็ก\n",
+    "startMs": 11580,
+    "endMs": 11760,
+    "timestampMs": 11670,
+    "confidence": null
+  },
+  {
+    "text": "ที่",
+    "startMs": 11760,
+    "endMs": 11880,
+    "timestampMs": 11820,
+    "confidence": null
+  },
+  {
+    "text": "มัน",
+    "startMs": 11880,
+    "endMs": 12040,
+    "timestampMs": 11960,
+    "confidence": null
+  },
+  {
+    "text": "พ่น",
+    "startMs": 12040,
+    "endMs": 12300,
+    "timestampMs": 12170,
+    "confidence": null
+  },
+  {
+    "text": "ออกมา",
+    "startMs": 12300,
+    "endMs": 12810,
+    "timestampMs": 12555,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "หนัก",
+    "startMs": 12810,
+    "endMs": 13120,
+    "timestampMs": 12965,
+    "confidence": null
+  },
+  {
+    "text": "เท่า",
+    "startMs": 13120,
+    "endMs": 13340,
+    "timestampMs": 13230,
+    "confidence": null
+  },
+  {
+    "text": "โลก\n",
+    "startMs": 13340,
+    "endMs": 13560,
+    "timestampMs": 13450,
+    "confidence": null
+  },
+  {
+    "text": "ราว ",
+    "startMs": 13560,
+    "endMs": 13840,
+    "timestampMs": 13700,
+    "confidence": null
+  },
+  {
+    "text": "70,000 ",
+    "startMs": 13840,
+    "endMs": 14440,
+    "timestampMs": 14140,
+    "confidence": null
+  },
+  {
+    "text": "ใบ",
+    "startMs": 14440,
+    "endMs": 14698,
+    "timestampMs": 14569,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ส่วน",
+    "startMs": 14930,
+    "endMs": 15120,
+    "timestampMs": 15025,
+    "confidence": null
+  },
+  {
+    "text": "ออกซิเจน",
+    "startMs": 15120,
+    "endMs": 15680,
+    "timestampMs": 15400,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "หนัก",
+    "startMs": 15680,
+    "endMs": 16040,
+    "timestampMs": 15860,
+    "confidence": null
+  },
+  {
+    "text": "เท่า",
+    "startMs": 16040,
+    "endMs": 16260,
+    "timestampMs": 16150,
+    "confidence": null
+  },
+  {
+    "text": "โลก\n",
+    "startMs": 16260,
+    "endMs": 16460,
+    "timestampMs": 16360,
+    "confidence": null
+  },
+  {
+    "text": "ถึง",
+    "startMs": 16460,
+    "endMs": 16680,
+    "timestampMs": 16570,
+    "confidence": null
+  },
+  {
+    "text": "หนึ่ง",
+    "startMs": 16680,
+    "endMs": 16840,
+    "timestampMs": 16760,
+    "confidence": null
+  },
+  {
+    "text": "ล้าน",
+    "startMs": 16840,
+    "endMs": 17220,
+    "timestampMs": 17030,
+    "confidence": null
+  },
+  {
+    "text": "ใบ",
+    "startMs": 17220,
+    "endMs": 17605,
+    "timestampMs": 17412,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ธาตุ",
+    "startMs": 17955,
+    "endMs": 18200,
+    "timestampMs": 18077,
+    "confidence": null
+  },
+  {
+    "text": "แบบ",
+    "startMs": 18200,
+    "endMs": 18380,
+    "timestampMs": 18290,
+    "confidence": null
+  },
+  {
+    "text": "เดียวกัน",
+    "startMs": 18380,
+    "endMs": 18730,
+    "timestampMs": 18555,
+    "confidence": null
+  },
+  {
+    "text": "นี้\n",
+    "startMs": 18730,
+    "endMs": 18900,
+    "timestampMs": 18815,
+    "confidence": null
+  },
+  {
+    "text": "อยู่",
+    "startMs": 18900,
+    "endMs": 19040,
+    "timestampMs": 18970,
+    "confidence": null
+  },
+  {
+    "text": "ใน",
+    "startMs": 19040,
+    "endMs": 19160,
+    "timestampMs": 19100,
+    "confidence": null
+  },
+  {
+    "text": "ตัวเรา",
+    "startMs": 19160,
+    "endMs": 19721,
+    "timestampMs": 19440,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "เหล็ก",
+    "startMs": 19970,
+    "endMs": 20240,
+    "timestampMs": 20105,
+    "confidence": null
+  },
+  {
+    "text": "ช่วย",
+    "startMs": 20240,
+    "endMs": 20480,
+    "timestampMs": 20360,
+    "confidence": null
+  },
+  {
+    "text": "พา",
+    "startMs": 20480,
+    "endMs": 20700,
+    "timestampMs": 20590,
+    "confidence": null
+  },
+  {
+    "text": "ออกซิเจน\n",
+    "startMs": 20700,
+    "endMs": 21040,
+    "timestampMs": 20870,
+    "confidence": null
+  },
+  {
+    "text": "ไป",
+    "startMs": 21040,
+    "endMs": 21280,
+    "timestampMs": 21160,
+    "confidence": null
+  },
+  {
+    "text": "กับ",
+    "startMs": 21280,
+    "endMs": 21460,
+    "timestampMs": 21370,
+    "confidence": null
+  },
+  {
+    "text": "เลือด",
+    "startMs": 21460,
+    "endMs": 21722,
+    "timestampMs": 21591,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "แคลเซียม",
+    "startMs": 21989,
+    "endMs": 22440,
+    "timestampMs": 22214,
+    "confidence": null
+  },
+  {
+    "text": "อยู่",
+    "startMs": 22440,
+    "endMs": 22580,
+    "timestampMs": 22510,
+    "confidence": null
+  },
+  {
+    "text": "ใน\n",
+    "startMs": 22580,
+    "endMs": 22700,
+    "timestampMs": 22640,
+    "confidence": null
+  },
+  {
+    "text": "กระดูก",
+    "startMs": 22700,
+    "endMs": 23060,
+    "timestampMs": 22880,
+    "confidence": null
+  },
+  {
+    "text": "และ",
+    "startMs": 23060,
+    "endMs": 23280,
+    "timestampMs": 23170,
+    "confidence": null
+  },
+  {
+    "text": "ฟัน",
+    "startMs": 23280,
+    "endMs": 23612,
+    "timestampMs": 23446,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "และ",
+    "startMs": 23819,
+    "endMs": 23960,
+    "timestampMs": 23889,
+    "confidence": null
+  },
+  {
+    "text": "ออกซิเจน",
+    "startMs": 23960,
+    "endMs": 24460,
+    "timestampMs": 24210,
+    "confidence": null
+  },
+  {
+    "text": "คือ",
+    "startMs": 24460,
+    "endMs": 24800,
+    "timestampMs": 24630,
+    "confidence": null
+  },
+  {
+    "text": "ราว\n",
+    "startMs": 24800,
+    "endMs": 24940,
+    "timestampMs": 24870,
+    "confidence": null
+  },
+  {
+    "text": "65 ",
+    "startMs": 24940,
+    "endMs": 25320,
+    "timestampMs": 25130,
+    "confidence": null
+  },
+  {
+    "text": "เปอร์เซ็นต์",
+    "startMs": 25320,
+    "endMs": 25830,
+    "timestampMs": 25575,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ของ",
+    "startMs": 25830,
+    "endMs": 26000,
+    "timestampMs": 25915,
+    "confidence": null
+  },
+  {
+    "text": "น้ำหนัก",
+    "startMs": 26000,
+    "endMs": 26320,
+    "timestampMs": 26160,
+    "confidence": null
+  },
+  {
+    "text": "ตัว",
+    "startMs": 26320,
+    "endMs": 26652,
+    "timestampMs": 26486,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ครั้งหน้า",
+    "startMs": 26949,
+    "endMs": 27350,
+    "timestampMs": 27149,
+    "confidence": null
+  },
+  {
+    "text": "มอง",
+    "startMs": 27350,
+    "endMs": 27540,
+    "timestampMs": 27445,
+    "confidence": null
+  },
+  {
+    "text": "ฟ้า",
+    "startMs": 27540,
+    "endMs": 28098,
+    "timestampMs": 27819,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ลอง",
+    "startMs": 28268,
+    "endMs": 28440,
+    "timestampMs": 28354,
+    "confidence": null
+  },
+  {
+    "text": "นึกดู",
+    "startMs": 28440,
+    "endMs": 28760,
+    "timestampMs": 28600,
+    "confidence": null
+  },
+  {
+    "text": "ว่า",
+    "startMs": 28760,
+    "endMs": 29080,
+    "timestampMs": 28920,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "ส่วนหนึ่ง",
+    "startMs": 29080,
+    "endMs": 29640,
+    "timestampMs": 29360,
+    "confidence": null
+  },
+  {
+    "text": "ของ",
+    "startMs": 29640,
+    "endMs": 29820,
+    "timestampMs": 29730,
+    "confidence": null
+  },
+  {
+    "text": "คุณ",
+    "startMs": 29820,
+    "endMs": 30226,
+    "timestampMs": 30023,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "เคย",
+    "startMs": 30346,
+    "endMs": 30540,
+    "timestampMs": 30443,
+    "confidence": null
+  },
+  {
+    "text": "อยู่",
+    "startMs": 30540,
+    "endMs": 30680,
+    "timestampMs": 30610,
+    "confidence": null
+  },
+  {
+    "text": "ใน",
+    "startMs": 30680,
+    "endMs": 30820,
+    "timestampMs": 30750,
+    "confidence": null
+  },
+  {
+    "text": "ดาว\n",
+    "startMs": 30820,
+    "endMs": 31120,
+    "timestampMs": 30970,
+    "confidence": null
+  },
+  {
+    "text": "ที่",
+    "startMs": 31120,
+    "endMs": 31200,
+    "timestampMs": 31160,
+    "confidence": null
+  },
+  {
+    "text": "ระเบิด",
+    "startMs": 31200,
+    "endMs": 31520,
+    "timestampMs": 31360,
+    "confidence": null
+  },
+  {
+    "text": "ไป",
+    "startMs": 31520,
+    "endMs": 31600,
+    "timestampMs": 31560,
+    "confidence": null
+  },
+  {
+    "text": "แล้ว",
+    "startMs": 31600,
+    "endMs": 31953,
+    "timestampMs": 31776,
+    "confidence": null,
+    "pageBreakAfter": true
+  }
+]

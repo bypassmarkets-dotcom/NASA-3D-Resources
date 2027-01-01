@@ -1,4 +1,5 @@
 import { Composition } from "remotion";
+import { Clips } from "./Clips";
 import { SpaceLegends } from "./SpaceLegends";
 import { Voyager } from "./Voyager";
 
@@ -20,5 +21,6 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
     />
+    <Clips />
   </>
 );

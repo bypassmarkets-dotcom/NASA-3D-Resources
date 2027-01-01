@@ -35,6 +35,13 @@ const LOGOS = {
   "Voyager Probe (B)": {
     "Voyager_tex_01.ps": [[835, 445, 34, 28]],
   },
+  "Ingenuity Mars Helicopter": {
+    blade: [
+      [20, 164, 132, 42],
+      [890, 400, 130, 104],
+    ],
+    chopper_sp_r2: [[886, 352, 134, 152]],
+  },
 };
 
 const MODELS = {
@@ -44,6 +51,10 @@ const MODELS = {
   "Hubble Space Telescope (A)": "hubble",
   "Mars 2020 Perseverance Rover": "perseverance",
   "Voyager Probe (B)": "voyager",
+  "Cassini-Huygens (A)/Cassini-Huygens (A) (without Hyugens)": "cassini",
+  "Ingenuity Mars Helicopter": "ingenuity",
+  "Cassiopeia A Supernova": "cassiopeia-a",
+  "James Webb Space Telescope (A)": "webb",
 };
 
 // Fill a rectangle by interpolating between the pixels just outside its left and right edges.
@@ -80,8 +91,10 @@ const paintOut = async (bytes, mime, rects) => {
 };
 
 for (const [name, slug] of Object.entries(MODELS)) {
+  // "Folder/File" when the two names differ
+  const [folder, file = folder] = name.split("/");
   const glb = fs.readFileSync(
-    path.join(repo, "3D Models", name, `${name}.glb`),
+    path.join(repo, "3D Models", folder, `${file}.glb`),
   );
   const jsonLength = glb.readUInt32LE(12);
   const gltf = JSON.parse(glb.subarray(20, 20 + jsonLength).toString("utf8"));
@@ -143,6 +156,16 @@ await sharp(path.join(images, "Moon - Lunar Terrain/Moon - Lunar Terrain.jpg"))
 fs.copyFileSync(
   path.join(images, "Mars/Mars.jpg"),
   path.join(pub, "images/mars.jpg"),
+);
+// The Saturn map is far more saturated than the planet in photographs
+await sharp(path.join(images, "Saturn/Saturn.jpg"))
+  .modulate({ saturation: 0.5, brightness: 1.05 })
+  .resize(2048, 1024, { kernel: "lanczos3" })
+  .jpeg({ quality: 92 })
+  .toFile(path.join(pub, "images/saturn.jpg"));
+fs.copyFileSync(
+  path.join(images, "Saturn - Enceladus/Saturn - Enceladus.jpg"),
+  path.join(pub, "images/enceladus.jpg"),
 );
 
 // Film grain, one frame plus 256 px of room to shift, seeded so that every build is identical

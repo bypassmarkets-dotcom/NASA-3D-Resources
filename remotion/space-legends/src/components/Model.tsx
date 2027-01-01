@@ -18,7 +18,11 @@ export type ModelName =
   | "space-shuttle"
   | "hubble"
   | "perseverance"
-  | "voyager";
+  | "voyager"
+  | "cassini"
+  | "ingenuity"
+  | "cassiopeia-a"
+  | "webb";
 
 /** Loads a model, centres it on the origin and scales its longest side to `size`. */
 export const Model: React.FC<{
@@ -29,7 +33,19 @@ export const Model: React.FC<{
   /** Playback position of the embedded animation, in seconds */
   time?: number;
   castShadow?: boolean;
-}> = ({ name, size, origin = "center", time, castShadow = false }) => {
+  /** Runs once on this copy of the model, before its first frame */
+  prepare?: (object: THREE.Object3D) => void;
+  /** Runs on every frame, for moving parts; must depend on the frame only */
+  pose?: (object: THREE.Object3D) => void;
+}> = ({
+  name,
+  size,
+  origin = "center",
+  time,
+  castShadow = false,
+  prepare,
+  pose,
+}) => {
   const gltf = useLoader(GLTFLoader, staticFile(`models/${name}.glb`), extend);
 
   const { root, scale, offset, mixer } = useMemo(() => {
@@ -50,6 +66,7 @@ export const Model: React.FC<{
         if (m.map) m.map.anisotropy = 8;
       }
     });
+    prepare?.(object);
     const animation = new THREE.AnimationMixer(object);
     for (const clip of gltf.animations) {
       const action = animation.clipAction(clip);
@@ -63,11 +80,12 @@ export const Model: React.FC<{
       offset: center.negate(),
       mixer: animation,
     };
-  }, [gltf, size, origin, castShadow]);
+  }, [gltf, size, origin, castShadow, prepare]);
 
   useLayoutEffect(() => {
     if (time !== undefined) mixer.setTime(time);
   }, [mixer, time]);
+  useLayoutEffect(() => pose?.(root));
 
   return (
     <group scale={scale}>
