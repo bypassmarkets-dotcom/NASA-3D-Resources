@@ -67,7 +67,7 @@ export const Caption: React.FC<{
   label: string;
   figure: React.ReactNode;
   unit?: string;
-  line: string;
+  line?: string;
   until: number;
   figureSize?: number;
 }> = ({ label, figure, unit, line, until, figureSize = 236 }) => (
@@ -105,20 +105,22 @@ export const Caption: React.FC<{
         ) : null}
       </div>
     </Reveal>
-    <Reveal at={12} until={until}>
-      <div
-        style={{
-          fontSize: 66,
-          fontWeight: 500,
-          color: theme.colors.text,
-          lineHeight: 1.34,
-          marginTop: 6,
-          textShadow: "0 2px 24px rgba(0,0,0,0.55)",
-        }}
-      >
-        {line}
-      </div>
-    </Reveal>
+    {line ? (
+      <Reveal at={12} until={until}>
+        <div
+          style={{
+            fontSize: 66,
+            fontWeight: 500,
+            color: theme.colors.text,
+            lineHeight: 1.34,
+            marginTop: 6,
+            textShadow: "0 2px 24px rgba(0,0,0,0.55)",
+          }}
+        >
+          {line}
+        </div>
+      </Reveal>
+    ) : null}
   </div>
 );
 

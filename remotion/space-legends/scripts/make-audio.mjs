@@ -1,34 +1,8 @@
 // Original score and sound effects, synthesised from scratch: no samples, no licence to clear.
 // 120 BPM, so every cut in the edit lands on a beat.
-import { execFileSync } from "node:child_process";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { createSynth, hz, tau } from "./synth.mjs";
 
-const out = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../public/audio",
-);
-fs.mkdirSync(out, { recursive: true });
-const SR = 48000;
-const N = SR * 30;
-const L = new Float64Array(N);
-const R = new Float64Array(N);
-let seed = 11;
-const rnd = () =>
-  (((seed = (seed * 16807) % 2147483647) - 1) / 2147483646) * 2 - 1;
-const add = (t, len, fn) => {
-  const s = Math.floor(t * SR);
-  for (let i = 0; i < len * SR; i++) {
-    const k = s + i;
-    if (k < 0 || k >= N) continue;
-    const [l, r] = fn(i / SR);
-    L[k] += l;
-    R[k] += r;
-  }
-};
-const tau = Math.PI * 2;
-const hz = (m) => 440 * 2 ** ((m - 69) / 12);
+const { rnd, add, pad, impact, riser, write } = createSynth(30);
 
 // Pads: one chord per story beat
 const chords = [
@@ -40,25 +14,7 @@ const chords = [
   [22, 4.5, [34, 46, 58, 62, 65]],
   [26.5, 3.5, [38, 50, 57, 62, 66]],
 ];
-for (const [t, d, notes] of chords) {
-  notes.forEach((m, n) => {
-    const f = hz(m);
-    add(t, d + 0.6, (x) => {
-      const env = Math.min(1, x / 0.5) * Math.min(1, (d + 0.6 - x) / 0.6);
-      const bright = 0.25 + 0.2 * Math.sin(x * 0.9 + n);
-      const v = (det) => {
-        const p = tau * f * det * x;
-        return (
-          Math.sin(p) +
-          bright * Math.sin(2 * p) +
-          bright * 0.5 * Math.sin(3 * p)
-        );
-      };
-      const g = (0.05 * env) / (1 + n * 0.12);
-      return [v(0.9975) * g, v(1.0025) * g];
-    });
-  });
-}
+for (const [t, d, notes] of chords) pad(t, d, notes);
 // Arpeggio on eighth notes once the story is moving
 for (const [t, d, notes] of chords.slice(1)) {
   const up = notes.slice(-3);
@@ -94,27 +50,6 @@ for (let b = 6; b < 53; b++) {
   });
 }
 // Impacts on the cuts, each with a riser leading in
-const impact = (t, g) => {
-  add(t, 1.8, (x) => {
-    const v =
-      Math.sin(tau * (38 * x + (70 / 18) * (1 - Math.exp(-x * 18)))) *
-        Math.exp(-x * 2.6) *
-        g +
-      rnd() * Math.exp(-x * 16) * g * 0.35;
-    return [v, v];
-  });
-};
-const riser = (t, d, g) => {
-  let a = 0;
-  let b = 0;
-  add(t - d, d, (x) => {
-    const p = x / d;
-    const c = 0.02 + 0.35 * p * p;
-    a += c * (rnd() - a);
-    b += c * (rnd() - b);
-    return [a * p * p * g, b * p * p * g];
-  });
-};
 impact(0, 0.45);
 for (const t of [1.5, 3, 8, 13, 17.5, 22, 26.5]) {
   impact(t, t === 1.5 ? 0.4 : 0.6);
@@ -130,46 +65,4 @@ add(0, 8, (x) => {
   return [lp * e, rp * e];
 });
 
-const pcm = Buffer.alloc(44 + N * 4);
-pcm.write("RIFF", 0);
-pcm.writeUInt32LE(36 + N * 4, 4);
-pcm.write("WAVEfmt ", 8);
-pcm.writeUInt32LE(16, 16);
-pcm.writeUInt16LE(1, 20);
-pcm.writeUInt16LE(2, 22);
-pcm.writeUInt32LE(SR, 24);
-pcm.writeUInt32LE(SR * 4, 28);
-pcm.writeUInt16LE(4, 32);
-pcm.writeUInt16LE(16, 34);
-pcm.write("data", 36);
-pcm.writeUInt32LE(N * 4, 40);
-for (let i = 0; i < N; i++) {
-  const fade = Math.min(1, (N - i) / (SR * 1.2));
-  // Soft clipping keeps the impacts dense without hard distortion
-  pcm.writeInt16LE(
-    Math.round(Math.tanh(L[i] * 1.3) * fade * 30000),
-    44 + i * 4,
-  );
-  pcm.writeInt16LE(
-    Math.round(Math.tanh(R[i] * 1.3) * fade * 30000),
-    46 + i * 4,
-  );
-}
-const raw = path.join(out, "raw.wav");
-const final = path.join(out, "score.wav");
-fs.writeFileSync(raw, pcm);
-// Gain to about -14 LUFS with a true-peak ceiling
-execFileSync("ffmpeg", [
-  "-y",
-  "-v",
-  "error",
-  "-i",
-  raw,
-  "-af",
-  "loudnorm=I=-14:TP=-1.5:LRA=11",
-  "-ar",
-  "48000",
-  final,
-]);
-fs.rmSync(raw);
-console.log("audio/score.wav");
+write("score", -14);
