@@ -1,6 +1,8 @@
 // Turns the high-bitrate render into an upload file: limited-range BT.709, capped bitrate, fast start.
 import { execFileSync } from "node:child_process";
 
+const name = process.argv[2] ?? "parker-sun";
+
 execFileSync(
   "ffmpeg",
   [
@@ -8,7 +10,7 @@ execFileSync(
     "-v",
     "error",
     "-i",
-    "out/parker-sun.mp4",
+    `out/${name}.mp4`,
     "-vf",
     "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p",
     "-c:v",
@@ -33,12 +35,11 @@ execFileSync(
     "aac",
     "-b:a",
     "256k",
-    "-t",
-    "30",
+    "-shortest",
     "-movflags",
     "+faststart",
-    "out/parker-sun-upload.mp4",
+    `out/${name}-upload.mp4`,
   ],
   { stdio: "inherit" },
 );
-console.log("out/parker-sun-upload.mp4");
+console.log(`out/${name}-upload.mp4`);

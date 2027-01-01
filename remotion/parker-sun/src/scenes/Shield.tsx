@@ -115,7 +115,7 @@ export const Behind: React.FC = () => {
   );
 };
 
-const TURNS = 30;
+export const TURNS = 30;
 const STEPS = 72;
 /** Ellipse with the sun at one focus, shrinking and turning a little each time. Not real orbital data. */
 const orbitPoint = (t: number) => {
@@ -129,7 +129,7 @@ const orbitPoint = (t: number) => {
   return new THREE.Vector3(r * Math.cos(tilt), r * Math.sin(tilt), 0);
 };
 
-const Orbits: React.FC<{ turns: number }> = ({ turns }) => {
+export const Orbits: React.FC<{ turns: number }> = ({ turns }) => {
   const line = useMemo(() => {
     const points = new Array(TURNS * STEPS + 1)
       .fill(0)

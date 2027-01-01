@@ -1,7 +1,7 @@
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
-import React, { useLayoutEffect, useMemo } from "react";
-import { useVideoConfig } from "remotion";
+import React, { useCallback, useLayoutEffect, useMemo, useState } from "react";
+import { useDelayRender, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { theme } from "../theme";
@@ -22,6 +22,37 @@ const Environment: React.FC<{ intensity: number }> = ({ intensity }) => {
       pmrem.dispose();
     };
   }, [gl, scene, intensity]);
+  return null;
+};
+
+/**
+ * A tab that has just mounted a canvas is still compiling shaders, and can be captured before the
+ * browser has painted the text over it, which shows up as a one-frame flicker. Hold that first
+ * capture until the models are in, the GPU is idle and the page has had time to paint.
+ */
+const Settle: React.FC<{ onSettled: () => void }> = ({ onSettled }) => {
+  const gl = useThree((s) => s.gl);
+  useLayoutEffect(() => {
+    let timer = setTimeout(() => {
+      const context = gl.getContext();
+      // Reading a pixel back blocks until everything queued before it has been drawn
+      context.readPixels(
+        0,
+        0,
+        1,
+        1,
+        context.RGBA,
+        context.UNSIGNED_BYTE,
+        new Uint8Array(4),
+      );
+      timer = setTimeout(
+        () =>
+          requestAnimationFrame(() => requestAnimationFrame(() => onSettled())),
+        300,
+      );
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [gl, onSettled]);
   return null;
 };
 
@@ -69,6 +100,12 @@ export const Stage: React.FC<{
   shadows = false,
 }) => {
   const { width, height } = useVideoConfig();
+  const { delayRender, continueRender } = useDelayRender();
+  const [handle] = useState(() => delayRender("First paint of a new scene"));
+  const onSettled = useCallback(
+    () => continueRender(handle),
+    [continueRender, handle],
+  );
   const gl = useMemo(
     () => ({
       antialias: true,
@@ -99,6 +136,7 @@ export const Stage: React.FC<{
         intensity={rimIntensity}
       />
       {children}
+      <Settle onSettled={onSettled} />
     </ThreeCanvas>
   );
 };

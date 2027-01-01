@@ -31,10 +31,11 @@
     "typescript": "5.9.3"
   },
   "scripts": {
-    "assets": "node scripts/prepare-assets.mjs && node scripts/make-audio.mjs",
+    "assets": "node scripts/prepare-assets.mjs && node scripts/make-audio.mjs && node scripts/make-audio-cut2.mjs",
     "dev": "remotion studio",
     "render": "remotion render ParkerSun out/parker-sun.mp4 && node scripts/deliver.mjs",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "render:cut2": "remotion render ParkerSunCut2 out/parker-sun-cut2.mp4 && node scripts/deliver.mjs parker-sun-cut2"
   },
   "allowScripts": {
     "esbuild": false

@@ -9,11 +9,19 @@ npm install
 npm run assets   # builds public/ from ../../3D Models, and the score
 npm run dev      # preview in Remotion Studio
 npm run render   # writes out/parker-sun.mp4 and the smaller out/parker-sun-upload.mp4
+npm run render:cut2   # the same for the second cut, 26 s
 ```
 
 `npm run assets` and `npm run render` need `ffmpeg` on the PATH. `public/` is generated and not committed, so run it once after cloning.
 
 If Remotion cannot download its own browser, add `--browser-executable=<path to Chrome> --chrome-mode=chrome-for-testing` to the render command.
+
+## Two cuts
+
+| Composition | Length | How it tells the story |
+| --- | --- | --- |
+| `ParkerSun` | 30 s | One statement per scene, with the text in the same place |
+| `ParkerSunCut2` | 26 s | The picture carries the numbers: the gap to the sun closes as the distance counts down, and one camera move goes round the edge of the shield from 1,370 °C to 29 °C |
 
 ## Structure
 
@@ -22,12 +30,13 @@ If Remotion cannot download its own browser, add `--browser-executable=<path to 
 | `src/ParkerSun.tsx` | Scene order and cut times |
 | `src/scenes/Approach.tsx` | Hook, distance, speed |
 | `src/scenes/Shield.tsx` | Both sides of the heat shield, the 30 passes, the ending |
+| `src/cut2/` | The second cut: scenes, text and its composition |
 | `src/components/Sun.tsx` | The sun and its glow, drawn by a shader |
 | `src/components/Probe.tsx` | The probe with its shield always towards the sun, and the solar wind streaks |
 | `src/ModelSheet.tsx` | The model from six sides, for checking |
-| `scripts/make-audio.mjs` | Synthesises the score and sound effects |
+| `scripts/make-audio.mjs`, `make-audio-cut2.mjs` | Synthesise the score and sound effects of each cut |
 
-Cuts sit on the beats of the 120 BPM score. If you move a cut in `src/ParkerSun.tsx`, move it in `scripts/make-audio.mjs` too.
+Cuts sit on the beats of the 120 BPM score. If you move a cut in `src/ParkerSun.tsx`, move it in `scripts/make-audio.mjs` too. The same goes for `src/cut2/ParkerSunCut2.tsx` and `scripts/make-audio-cut2.mjs`.
 
 ## On-screen facts
 
@@ -43,6 +52,9 @@ Checked on 1 January 2027.
 | Instruments behind it stay at 85 °F (29 °C) | [10 Things to Know](https://science.nasa.gov/missions/parker-solar-probe/10-things-to-know-about-parker-solar-probe/) |
 | 30 passes, the latest from 27 November to 6 December 2026 | [NASA, 9 December 2026](https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/) |
 | Why the corona is hotter than the surface is still an open question | [10 Things to Know](https://science.nasa.gov/missions/parker-solar-probe/10-things-to-know-about-parker-solar-probe/) |
+| Second cut: the countdown starts at 150 million km | One astronomical unit, 149.6 million km, the average distance from Earth to the sun, rounded |
+| Second cut: New York to Tokyo in less than a minute at that speed | [10 Things to Know](https://science.nasa.gov/missions/parker-solar-probe/10-things-to-know-about-parker-solar-probe/) |
+| Second cut: surface about 10,000 °F (5,500 °C), corona above 2 million °F (over 1 million °C) | [10 Things to Know](https://science.nasa.gov/missions/parker-solar-probe/10-things-to-know-about-parker-solar-probe/) |
 
 The pictures are illustrations. The sun, the solar wind streaks, the glow on the shield and the orbits are invented, and sizes and distances are not to scale.
 
