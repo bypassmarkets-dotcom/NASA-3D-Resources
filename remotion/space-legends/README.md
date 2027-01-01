@@ -57,11 +57,13 @@ Cut times follow the phrases in `src/captions/voyager.json`. A new recording nee
 | --- | --- | --- |
 | Hook, Distance | One light-day from Earth on 18 November 2026, almost 26,000 million km; a signal takes 24 hours each way | [NASA: Voyager 1 reaches one light-day](https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/) |
 | Journey | Launched in 1977 | [NASA: Voyager 1](https://science.nasa.gov/mission/voyager/voyager-1/) |
-| Speed | About 61,155 km/h, which is 17 km/s | Same news release |
-| Blackout, Return | Science data lost on 14 November, back on 19 December 2026 after 35 days, with help from 1981 records | Press only: [CNN](https://www.cnn.com/2026/12/23/science/voyager-1-resumes-science-data), [Interesting Engineering](https://interestingengineering.com/space/voyager-1-science-data-returns) |
-| Golden Record | Greetings in 55 languages, Thai among them, and what the Thai one says | [NASA: Greetings](https://science.nasa.gov/mission/voyager/golden-record-contents/greetings/) |
+| Speed | About 61,155 km/h, which is 17 km/s. The running figure is 17 km times the seconds since the clip began | Same news release |
+| Signal | Science data lost on 14 November, back on 19 December 2026 after 35 days, with help from 1981 records | Press only: [CNN](https://www.cnn.com/2026/12/23/science/voyager-1-resumes-science-data), [Interesting Engineering](https://interestingengineering.com/space/voyager-1-science-data-returns) |
+| Signal (record) | Greetings in 55 languages, Thai among them, and what the Thai one says | [NASA: Greetings](https://science.nasa.gov/mission/voyager/golden-record-contents/greetings/) |
 
-The distance diagram is not to scale. The signal trace, the paper records and the gold disc are drawings, not real data or documents. The Thai line on the record scene is a translation of NASA's English gist, not the recorded words.
+One line runs through the whole Signal scene: the signal, the silence, the line in the 1981 records, the 35-day calendar, the signal again and the rim of the record. Change `src/scenes/voyager/Signal.tsx` with that in mind.
+
+The Earth and the probe are not to scale. The chat bubbles, the signal trace, the paper records and the gold disc are drawings, not real data or documents. The Thai line on the record scene is a translation of NASA's English gist, not the recorded words.
 
 ## Usage rights
 

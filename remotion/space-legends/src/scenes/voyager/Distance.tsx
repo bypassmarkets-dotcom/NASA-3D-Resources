@@ -1,173 +1,138 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Easing,
   Img,
-  interpolate,
-  Sequence,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { Model } from "../../components/Model";
-import { Caption, Counter } from "../../components/Overlay";
 import { Stars } from "../../components/Space";
 import { Camera, Stage } from "../../components/Stage";
-import { clamp, theme } from "../../theme";
+import { theme } from "../../theme";
+import { Figure, mix, Overlay, Probe, ramp, Spark } from "./shared";
 
-const EARTH = { x: 190, y: 1130 };
-// The middle of the dish on screen
-const PROBE = { x: 745, y: 775 };
+/** Length of the ruler in pixels at full zoom; one mark per 1,000 million km. */
+const LENGTH = 5200;
+const MARKS = 26;
 
-/** Light leaves Earth and needs the whole phrase to reach the probe. */
-const Beam: React.FC<{ from: number; to: number }> = ({ from, to }) => {
-  const frame = useCurrentFrame();
-  const draw = interpolate(frame, [6, 50], [0, 1], {
-    ...clamp,
-    easing: theme.ease.inOut,
-  });
-  const p = interpolate(frame, [from, to], [0, 1], clamp);
-  const tail = Math.max(0, p - 0.3);
-  const at = (k: number) => ({
-    x: EARTH.x + (PROBE.x - EARTH.x) * k,
-    y: EARTH.y + (PROBE.y - EARTH.y) * k,
-  });
-  const arrived = interpolate(frame, [to, to + 16], [0, 1], clamp);
-  return (
-    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-      <defs>
-        <linearGradient
-          id="tail"
-          gradientUnits="userSpaceOnUse"
-          x1={at(tail).x}
-          y1={at(tail).y}
-          x2={at(p).x}
-          y2={at(p).y}
-        >
-          <stop offset="0" stopColor={theme.colors.hero} stopOpacity={0} />
-          <stop offset="1" stopColor="#FFF1D6" />
-        </linearGradient>
-        <radialGradient id="dot">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.25" stopColor={theme.colors.hero} />
-          <stop offset="1" stopColor={theme.colors.hero} stopOpacity={0} />
-        </radialGradient>
-      </defs>
-      <line
-        x1={EARTH.x}
-        y1={EARTH.y}
-        x2={at(draw).x}
-        y2={at(draw).y}
-        stroke={theme.colors.dim}
-        strokeOpacity={0.55}
-        strokeWidth={4}
-        strokeDasharray="4 18"
-        strokeLinecap="round"
-      />
-      {p > 0 && p < 1 ? (
-        <>
-          <line
-            x1={at(tail).x}
-            y1={at(tail).y}
-            x2={at(p).x}
-            y2={at(p).y}
-            stroke="url(#tail)"
-            strokeWidth={10}
-            strokeLinecap="round"
-          />
-          <circle cx={at(p).x} cy={at(p).y} r={46} fill="url(#dot)" />
-        </>
-      ) : null}
-      {arrived > 0 && arrived < 1 ? (
-        <circle
-          cx={PROBE.x}
-          cy={PROBE.y}
-          r={40 + arrived * 190}
-          fill="none"
-          stroke={theme.colors.hero}
-          strokeWidth={8 * (1 - arrived)}
-        />
-      ) : null}
-    </svg>
-  );
-};
-
-/** 11.7–20.8 s. One light-day, with Earth and the probe at either end. Not to scale. */
+/** 11.7–20.8 s. Ride the ruler from Earth to the probe, then let light run it. */
 export const Distance: React.FC = () => {
-  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = interpolate(frame, [0, 9.1 * fps], [0, 1], clamp);
+  const t = 11.7 + useCurrentFrame() / fps;
+  const ride = ramp(t, 11.9, 17.9, Easing.bezier(0.45, 0, 0.55, 1));
+  const wide = ramp(t, 17.75, 18.45, theme.ease.inOut);
+  const zoom = mix(1, 470 / LENGTH, wide);
+  const anchor = mix(
+    mix(1000, 780, ramp(t, 15.5, 17.9, theme.ease.inOut)),
+    680,
+    wide,
+  );
+  const y = (distance: number) => anchor - (distance - ride) * LENGTH * zoom;
+  const light = ramp(t, 18.45, 20.55);
+  // Light ends in the dish, which sits above the point the probe turns around
+  const lightY = (p: number) => mix(y(0), y(1) - 95, p);
+  const earth = mix(620, 190, wide);
   return (
     <AbsoluteFill>
       <Stage environment={0.4} keyLight={[-5, 3, 6]} keyIntensity={4.4}>
         <Camera position={[0, 0, 12]} target={[0, 0, 0]} fov={32} />
-        <Stars seed="distance" count={520} drift={p * 2} />
-        <group position={[1.11, 0.61, 0]} rotation={[0.5, 0.2 + p * 0.7, 0.95]}>
-          <Model name="voyager" size={2.9} />
-        </group>
+        <Stars seed="distance" count={520} drift={ride * 26 - wide * 3} />
+        <Probe
+          x={540}
+          y={y(1)}
+          size={5 - wide * 0.8}
+          rotation={[1.0, 0.5 + t * 0.06, 0]}
+        />
       </Stage>
-      <Beam from={Math.round(6.5 * fps)} to={Math.round(8.7 * fps)} />
+      <Overlay>
+        <line
+          x1={540}
+          x2={540}
+          y1={Math.min(2000, y(0) - earth * 0.36)}
+          y2={Math.max(-80, y(1) + 60)}
+          stroke={theme.colors.dim}
+          strokeOpacity={0.6}
+          strokeWidth={4}
+        />
+        {new Array(MARKS - 1).fill(0).map((_, i) => {
+          const n = i + 1;
+          const major = n % 5 === 0;
+          const at = y(n / MARKS);
+          if (at < -60 || at > 1980 || wide > 0.9) return null;
+          return (
+            <g key={n} opacity={1 - wide / 0.9}>
+              <line
+                x1={major ? 490 : 515}
+                x2={major ? 590 : 565}
+                y1={at}
+                y2={at}
+                stroke={major ? theme.colors.text : theme.colors.dim}
+                strokeWidth={4}
+              />
+              {/* Numbers stay out of the captions */}
+              {major && (at < 1240 || at > 1540) ? (
+                <text
+                  x={626}
+                  y={at + 17}
+                  fontSize={50}
+                  fontWeight={500}
+                  fontFamily={theme.font}
+                  fill={theme.colors.text}
+                >
+                  {(n * 1000).toLocaleString("en-US")}
+                </text>
+              ) : null}
+            </g>
+          );
+        })}
+        {light > 0
+          ? [0.24, 0.18, 0.12, 0.06, 0].map((lag, i) => (
+              <Spark
+                key={lag}
+                x={540}
+                y={lightY(Math.max(0, light - lag))}
+                r={14 + i * 11}
+              />
+            ))
+          : null}
+      </Overlay>
       <Img
         src={staticFile("images/earth.jpg")}
         style={{
           position: "absolute",
-          width: 300,
-          left: EARTH.x - 150,
-          top: EARTH.y - 159,
+          width: earth,
+          left: 540 - earth / 2,
+          top: y(0) - earth * 0.53,
           mixBlendMode: "screen",
-          rotate: `${p * 20}deg`,
         }}
       />
-      <Sequence layout="none" durationInFrames={Math.round(2.5 * fps)}>
-        <Caption
-          label="18 พฤศจิกายน"
-          figure="2026"
-          until={Math.round(2.45 * fps)}
-        />
-      </Sequence>
-      <Sequence
-        layout="none"
-        from={Math.round(2.5 * fps)}
-        durationInFrames={Math.round(1.55 * fps)}
-      >
-        <Caption
-          label="ระยะจากโลก"
-          figure="1 วันแสง"
-          figureSize={200}
-          until={Math.round(1.5 * fps)}
-        />
-      </Sequence>
-      <Sequence
-        layout="none"
-        from={Math.round(4.05 * fps)}
-        durationInFrames={Math.round(2.4 * fps)}
-      >
-        <Caption
-          label="เกือบ"
-          figure={<Counter to={26000} at={2} frames={30} />}
+      {/* Keeps the ruler and the arriving probe out of the figure */}
+      <AbsoluteFill
+        style={{
+          background: `linear-gradient(${theme.colors.space} 440px, transparent 580px)`,
+          opacity: ramp(t, 12, 12.3) * (1 - ramp(t, 18, 18.2)),
+        }}
+      />
+      {t < 18.2 ? (
+        <Figure
+          // The running figure is not a light-day until the ride is over
+          label={ride < 0.97 ? "ห่างจากโลก" : "1 วันแสง เกือบ"}
           unit="ล้าน กม."
-          figureSize={190}
-          until={Math.round(2.35 * fps)}
-        />
-      </Sequence>
-      <Sequence layout="none" from={Math.round(6.45 * fps)}>
-        <LightClock frames={Math.round(2.25 * fps)} />
-      </Sequence>
+          size={190}
+          opacity={ramp(t, 12, 12.2) * (1 - ramp(t, 18, 18.2))}
+        >
+          {(Math.round(ride * 2600) * 10).toLocaleString("en-US")}
+        </Figure>
+      ) : (
+        <Figure
+          label="แสงออกจากโลกมาแล้ว"
+          unit="ชั่วโมง"
+          opacity={ramp(t, 18.25, 18.45)}
+        >
+          {Math.round(light * 24)}
+        </Figure>
+      )}
     </AbsoluteFill>
-  );
-};
-
-const LightClock: React.FC<{ frames: number }> = ({ frames }) => {
-  const frame = useCurrentFrame();
-  return (
-    <Caption
-      label="แสงออกจากโลกมาแล้ว"
-      figure={
-        <span style={{ fontVariantNumeric: "tabular-nums" }}>
-          {Math.floor(interpolate(frame, [0, frames], [0, 24], clamp))}
-        </span>
-      }
-      unit="ชั่วโมง"
-      until={1000}
-    />
   );
 };

@@ -24,8 +24,8 @@ export type ModelName =
 export const Model: React.FC<{
   name: ModelName;
   size: number;
-  /** "base" puts the lowest point at y = 0 */
-  origin?: "center" | "base";
+  /** "base" puts the lowest point at y = 0; "authored" keeps the file's own origin */
+  origin?: "center" | "base" | "authored";
   /** Playback position of the embedded animation, in seconds */
   time?: number;
   castShadow?: boolean;
@@ -39,6 +39,7 @@ export const Model: React.FC<{
     const dims = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     if (origin === "base") center.y = box.min.y;
+    if (origin === "authored") center.set(0, 0, 0);
     object.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
