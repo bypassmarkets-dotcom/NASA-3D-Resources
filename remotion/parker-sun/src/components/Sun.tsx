@@ -63,39 +63,59 @@ void main() {
   gl_FragColor = vec4(c * a, a);
 }`;
 
+/**
+ * A shader material whose uniforms are written directly. React Three Fiber copies a `uniforms`
+ * prop once, so changing that object later would leave the picture frozen during a full render.
+ */
+export const useShader = (
+  parameters: () => THREE.ShaderMaterialParameters,
+  values: Record<string, number>,
+) => {
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        ...parameters(),
+        uniforms: Object.fromEntries(
+          Object.keys(values).map((key) => [key, { value: 0 }]),
+        ),
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  for (const [key, value] of Object.entries(values)) {
+    material.uniforms[key].value = value;
+  }
+  return material;
+};
+
 /** Invented sun: a shaded sphere with a streaming corona around it. Driven only by `time`. */
 export const Sun: React.FC<{
   radius: number;
   time: number;
   position?: [number, number, number];
 }> = ({ radius, time, position = [0, 0, 0] }) => {
-  const uniforms = useMemo(
-    () => ({ time: { value: 0 }, radius: { value: 1 } }),
-    [],
+  const glow = useShader(
+    () => ({
+      vertexShader: glowVertex,
+      fragmentShader: glowFragment,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+    }),
+    { time, radius },
   );
-  uniforms.time.value = time;
-  uniforms.radius.value = radius;
+  const surface = useShader(
+    () => ({ vertexShader: surfaceVertex, fragmentShader: surfaceFragment }),
+    { time },
+  );
   return (
     <group position={position}>
       {/* Drawn first and not as "transparent", so that the sphere covers it */}
-      <mesh renderOrder={-1} frustumCulled={false}>
+      <mesh renderOrder={-1} frustumCulled={false} material={glow}>
         <planeGeometry args={[radius * 6, radius * 6]} />
-        <shaderMaterial
-          vertexShader={glowVertex}
-          fragmentShader={glowFragment}
-          uniforms={uniforms}
-          depthWrite={false}
-          side={THREE.DoubleSide}
-          blending={THREE.AdditiveBlending}
-        />
       </mesh>
-      <mesh>
+      <mesh material={surface}>
         <sphereGeometry args={[radius, 160, 120]} />
-        <shaderMaterial
-          vertexShader={surfaceVertex}
-          fragmentShader={surfaceFragment}
-          uniforms={uniforms}
-        />
       </mesh>
     </group>
   );

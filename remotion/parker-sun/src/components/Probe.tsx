@@ -3,7 +3,7 @@ import { random } from "remotion";
 import * as THREE from "three";
 import { Model } from "./Model";
 import type { Vec3 } from "./Stage";
-import { noise } from "./Sun";
+import { noise, useShader } from "./Sun";
 
 const heatVertex = `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const heatFragment = `
@@ -20,24 +20,20 @@ void main() {
 
 /** Invented glow over the sunlit face of the shield. */
 const Heat: React.FC<{ time: number; power: number }> = ({ time, power }) => {
-  const uniforms = useMemo(
-    () => ({ time: { value: 0 }, power: { value: 0 } }),
-    [],
+  const material = useShader(
+    () => ({
+      vertexShader: heatVertex,
+      fragmentShader: heatFragment,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+    }),
+    { time, power },
   );
-  uniforms.time.value = time;
-  uniforms.power.value = power;
   return (
-    <mesh position={[0, 0.04, -1.44]}>
+    <mesh position={[0, 0.04, -1.44]} material={material}>
       <planeGeometry args={[2.3, 2.3]} />
-      <shaderMaterial
-        vertexShader={heatVertex}
-        fragmentShader={heatFragment}
-        uniforms={uniforms}
-        transparent
-        depthWrite={false}
-        side={THREE.DoubleSide}
-        blending={THREE.AdditiveBlending}
-      />
     </mesh>
   );
 };
